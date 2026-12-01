@@ -4,7 +4,7 @@
 
 ### *Proof Assembly, Kernel-Budget Optimization, and Formal Cut Decompositions*
 
-**Author:** [`@WESSELL0`](https://github.com/WESSELL0) · **Date:** December 1, 2026 · **MSC 2020:** `11P32`, `68V20`, `11N05`, `11N36`, `15A03`, `05B40`
+**Author:** Yihan Wang (*School of Management, Xi'an Jiaotong University* · GitHub: [`@WESSELL0`](https://github.com/WESSELL0)) · **Date:** December 1, 2026 · **MSC 2020:** `11P32`, `68V20`, `11N05`, `11N36`, `15A03`, `05B40`
 
 [English](README.md) · [简体中文导读](README.zh-CN.md) · [Read Paper (PDF)](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf) · [LaTeX Source (`amsart`)](paper/main.tex) · [Full 55-Commit Index](CONTRIBUTIONS.md)
 
@@ -110,13 +110,13 @@ flowchart LR
 Use GitHub's **Cite this repository** button (`CITATION.cff`) or the BibTeX entry below:
 
 ```bibtex
-@misc{wessell02026goldbach,
-  author       = {WESSELL0},
+@misc{wang2026goldbach,
+  author       = {Wang, Yihan},
   title        = {Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics: Proof Assembly, Kernel-Budget Optimization, and Formal Reductions},
   year         = {2026},
   month        = dec,
   howpublished = {\url{https://github.com/WESSELL0/goldbach-lean4-contributions}},
-  note         = {Preprint and 55-commit Lean 4 archive verified on CGandGameEngineLearner/goldbach-proofs (main)}
+  note         = {School of Management, Xi'an Jiaotong University. Preprint and 55-commit Lean 4 archive verified on CGandGameEngineLearner/goldbach-proofs (main)}
 }
 ```
 

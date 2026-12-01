@@ -3,7 +3,10 @@ title: "Machine-Verified Lean 4 Contributions to Collaborative Analytic Number T
 message: "If you reference this formalization archive or technical report, please cite it as below."
 type: software
 authors:
-  - alias: WESSELL0
+  - family-names: Wang
+    given-names: Yihan
+    affiliation: "School of Management, Xi'an Jiaotong University"
+    alias: WESSELL0
     email: 120013467+wessell0@users.noreply.github.com
 repository-code: "https://github.com/WESSELL0/goldbach-lean4-contributions"
 url: "https://www.goldbach.tech/"

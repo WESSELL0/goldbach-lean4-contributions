@@ -1,6 +1,8 @@
 {
   "schema_version": "1.0",
   "project": "goldbach-lean4-contributions",
+  "author_name": "Yihan Wang (王祎晗)",
+  "author_affiliation": "School of Management, Xi'an Jiaotong University (西安交通大学管理学院)",
   "author_github": "WESSELL0",
   "author_commit_identity": "wessell0 <120013467+wessell0@users.noreply.github.com>",
   "upstream_repository": "https://github.com/CGandGameEngineLearner/goldbach-proofs",

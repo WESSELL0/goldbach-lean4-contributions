@@ -4,7 +4,7 @@
 
 ### *证明合流、内核重放预算优化与形式化拆题归约（论文 + 源码 + 溯源档案）*
 
-**作者：** [`@WESSELL0`](https://github.com/WESSELL0) · **日期：** 2026 年 12 月 1 日 · **MSC 2020：** `11P32`, `68V20`, `11N05`, `11N36`, `15A03`, `05B40`
+**作者：** 王祎晗（Yihan Wang），西安交通大学管理学院（GitHub：[`@WESSELL0`](https://github.com/WESSELL0)） · **日期：** 2026 年 12 月 1 日 · **MSC 2020：** `11P32`, `68V20`, `11N05`, `11N36`, `15A03`, `05B40`
 
 [English](README.md) · [简体中文导读](README.zh-CN.md) · [下载论文 PDF](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf) · [LaTeX 源码（`amsart`）](paper/main.tex) · [全部 55 笔提交索引](CONTRIBUTIONS.md)
 
@@ -83,13 +83,13 @@ flowchart LR
 可直接点击仓库右侧 **Cite this repository**，或使用以下 BibTeX：
 
 ```bibtex
-@misc{wessell02026goldbach,
-  author       = {WESSELL0},
+@misc{wang2026goldbach,
+  author       = {Wang, Yihan},
   title        = {Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics: Proof Assembly, Kernel-Budget Optimization, and Formal Reductions},
   year         = {2026},
   month        = dec,
   howpublished = {\url{https://github.com/WESSELL0/goldbach-lean4-contributions}},
-  note         = {Preprint and 55-commit Lean 4 archive verified on CGandGameEngineLearner/goldbach-proofs (main)}
+  note         = {School of Management, Xi'an Jiaotong University. Preprint and 55-commit Lean 4 archive verified on CGandGameEngineLearner/goldbach-proofs (main)}
 }
 ```
 
