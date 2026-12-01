@@ -11,9 +11,6 @@
 [![Paper PDF](https://img.shields.io/badge/Preprint-Download%20PDF-B91C1C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf)
 [![Build Paper](https://github.com/WESSELL0/goldbach-lean4-contributions/actions/workflows/build-paper.yml/badge.svg)](https://github.com/WESSELL0/goldbach-lean4-contributions/actions/workflows/build-paper.yml)
 [![Lean 4](https://img.shields.io/badge/Lean%204-0%20sorry%20%7C%20Standard%20Axioms-2F6F4E?style=flat-square&logo=lean&logoColor=white)](provenance/metadata.json)
-[![Leaderboard](https://img.shields.io/badge/Goldbach%20Research-Top%2010%20%2F%20519-0A66C2?style=flat-square)](https://www.goldbach.tech/)
-[![Points](https://img.shields.io/badge/Verified%20Points-%2B1%2C592%20pts-D97706?style=flat-square)](https://www.goldbach.tech/)
-[![Upstream Commits](https://img.shields.io/badge/Upstream%20main-55%20Verified%20Commits-1F2937?style=flat-square&logo=github)](https://github.com/CGandGameEngineLearner/goldbach-proofs/commits/main/?author=wessell0)
 [![License](https://img.shields.io/badge/License-Apache%202.0-4B5563?style=flat-square)](LICENSE)
 
 </div>
@@ -22,9 +19,7 @@
 
 ## Abstract
 
-This repository pairs an `amsart` LaTeX preprint ([`paper/main.tex`](paper/main.tex), auto-compiled to [`paper.pdf`](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf)) with the exact archived Lean 4 sources and machine-readable provenance for **55 accepted commits** (**17 complete theorem proofs** and **38 formal cut decompositions**) merged into [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) (`main`) across all seven active tracks of **[Goldbach Research](https://www.goldbach.tech/)**.
-
-All submissions passed authoritative clean-room Lean 4 kernel checking with zero `sorry`/`admit` placeholders and rely strictly on Lean's three standard foundational axioms (`propext`, `Classical.choice`, `Quot.sound`), placing `@wessell0` at **#10 / 519** (`+1,592` pts) on the All-Time leaderboard.
+Lean 4 sources and machine-readable provenance for **55 accepted commits** (**17 theorem proofs**, **38 formal cut decompositions**) merged into [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) across all seven tracks of [Goldbach Research](https://www.goldbach.tech/) (**#10 / 519**, `+1,592` pts). Every file passed clean-room kernel checking: `0` `sorry`, `0` custom axioms, only `propext`, `Classical.choice`, `Quot.sound`. The accompanying `amsart` preprint is auto-built to [`paper.pdf`](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf).
 
 ---
 
@@ -66,35 +61,6 @@ flowchart LR
 | **Quadratic Primes** | 1 | 2 | Restricted von Mangoldt divisor-sum upper bound for smooth $n^2+1$ | [`proofs/quadratic-primes/`](proofs/quadratic-primes/) |
 | **Joshi ABC** | 0 | 1 | Balanced-range multiplicative $abc$ reduction | [`proofs/joshi-abc/`](proofs/joshi-abc/) |
 | **Total** | **17** | **38** | **55 upstream verified commits** | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) |
-
----
-
-## Repository Structure
-
-```text
-.
-├── paper/
-│   ├── main.tex                  # Standard AMS (amsart) manuscript source
-│   └── references.bib            # BibTeX bibliography
-├── provenance/
-│   ├── metadata.json             # AI disclosure, axiom audit & verification metadata
-│   └── formalization.yaml        # Machine-readable 55-commit statement-to-Lean map
-├── proofs/                       # Exact archived .lean snapshots from upstream main
-│   ├── goldbach/
-│   ├── log-rank/
-│   ├── twin-primes/
-│   ├── square-packing/
-│   ├── no-three-in-line/
-│   ├── quadratic-primes/
-│   └── joshi-abc/
-├── .github/workflows/
-│   └── build-paper.yml           # Auto-compiles paper/main.tex -> paper.pdf release
-├── CITATION.cff                  # GitHub native citation metadata
-├── CONTRIBUTIONS.md              # Human-readable 55-commit index
-├── README.md                     # Paper landing page (English)
-├── README.zh-CN.md               # 中文论文导读主页
-└── LICENSE                       # Apache License 2.0
-```
 
 ---
 
