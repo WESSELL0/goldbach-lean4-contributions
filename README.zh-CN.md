@@ -1,12 +1,16 @@
 <div align="center">
 
-# Goldbach Research — Lean 4 形式化数学贡献档案
+# 面向协作解析数论与组合猜想的 Lean 4 机器核验贡献
 
-**已通过官方 Clean-room 内核核验并合并至 [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) `main` 分支的公开成果归档**
+### *证明合流、内核重放预算优化与形式化拆题归约（论文 + 源码 + 溯源档案）*
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [全部 55 笔核验提交索引](CONTRIBUTIONS.md)
+**作者：** [`@WESSELL0`](https://github.com/WESSELL0) · **日期：** 2026 年 12 月 1 日 · **MSC 2020：** `11P32`, `68V20`, `11N05`, `11N36`, `15A03`, `05B40`
 
-[![Lean 4](https://img.shields.io/badge/Lean%204-形式化验证-2F6F4E?style=flat-square&logo=lean&logoColor=white)](https://lean-lang.org/)
+[English](README.md) · [简体中文导读](README.zh-CN.md) · [下载论文 PDF](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf) · [LaTeX 源码（`amsart`）](paper/main.tex) · [全部 55 笔提交索引](CONTRIBUTIONS.md)
+
+[![Paper PDF](https://img.shields.io/badge/学术预印本-下载%20PDF-B91C1C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf)
+[![Build Paper](https://github.com/WESSELL0/goldbach-lean4-contributions/actions/workflows/build-paper.yml/badge.svg)](https://github.com/WESSELL0/goldbach-lean4-contributions/actions/workflows/build-paper.yml)
+[![Lean 4](https://img.shields.io/badge/Lean%204-零%20sorry%20%7C%20仅标准公理-2F6F4E?style=flat-square&logo=lean&logoColor=white)](provenance/metadata.json)
 [![Leaderboard](https://img.shields.io/badge/Goldbach%20Research-总榜%20Top%2010%20%2F%20519-0A66C2?style=flat-square)](https://www.goldbach.tech/)
 [![Points](https://img.shields.io/badge/官方积分-%2B1%2C592%20pts-D97706?style=flat-square)](https://www.goldbach.tech/)
 [![Upstream Commits](https://img.shields.io/badge/上游%20main-55%20笔核验提交-1F2937?style=flat-square&logo=github)](https://github.com/CGandGameEngineLearner/goldbach-proofs/commits/main/?author=wessell0)
@@ -16,100 +20,79 @@
 
 ---
 
-## 成果概览
+## 摘要（Abstract）
 
-本仓库用于归档我在 **[Goldbach Research](https://www.goldbach.tech/)**（开源形式化数学协作平台，上游仓库 `CGandGameEngineLearner/goldbach-proofs`）上所有**已通过官方权威 Lean 4 洁净环境核验并正式合入 `main`** 的公开成果。每一笔合并提交均经过官方内核级完整检查（零 `sorry`、零 `admit`、零自定义公理）。
+本仓库以标准美国数学会 **`amsart` 论文格式**（[`paper/main.tex`](paper/main.tex)，由 GitHub Actions 自动编译为 [`paper.pdf`](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf)）系统整理并归档了我在 **[Goldbach Research](https://www.goldbach.tech/)**（上游仓库 [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs)）上全部 **55 笔已通过官方 Clean-room Lean 4 内核核验并正式合入 `main`** 的公开成果，涵盖 **17 笔完整定理证明** 与 **38 笔形式化拆题归约**，横跨全部 7 个研究专题（截至 2026-11-30 总榜 **第 10 名 / 519 位贡献者，`+1,592` pts**）。
 
-- **GitHub 署名账号**：[`@WESSELL0`](https://github.com/WESSELL0)（`wessell0`）
-- **官网总榜成绩**：**第 10 名 / 共 519 位贡献者**（All-Time 总榜 **`+1,592` pts**，统计截至 2026-11-30）
-- **上游 `main` 正式合并提交**：共 **55 笔**（**17 笔**正式定理/引理证明 + **38 笔**形式化拆题归约），横跨全部 **7 个**研究专题
-- **官方提交记录直达**：[`commits/main/?author=wessell0`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commits/main/?author=wessell0)
+所有形式化证明均零 `sorry`、零 `admit`、零自定义公理，仅依赖 Lean 4 标准基础公理（`propext`、`Classical.choice`、`Quot.sound`），并附带完整的机器可读溯源清单（[`provenance/formalization.yaml`](provenance/formalization.yaml) 与 [`provenance/metadata.json`](provenance/metadata.json)）。
 
 ---
 
-## 代表性高分成果
+## 核心主结果与定理-代码锚定表
 
-### 1. 平方稀疏目标 $6t^2 + 4$ 上的双陈素数表示幂次节省例外集（`+916` 分）
+### 哥德巴赫专题代表性主定理
 
-- **任务编号**：`L-goldbach-chen-square-targets`
-- **Lean 模块**：`Conjectures.Goldbach.ChenSquareTargets`
-- **官方合并提交**：[`7d4ae00e`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7d4ae00ed603b3530580ed94dd15b9010e2db22d)
-- **归档源码**：[`proofs/goldbach/proofs/ChenSquareTargets.lean`](proofs/goldbach/proofs/ChenSquareTargets.lean)
+| 论文编号 | 数学陈述 | Lean 4 精确声明 | 积分 | 官方合并提交 |
+|---|---|---|---:|---|
+| **Theorem 2.1** | 存在 $\delta\in(0,1)$ 与 $T\in\mathbb{N}$，对所有 $X \ge T$，在 $[1, X]$ 中使 $6t^2+4$ 不能表为两陈素数之和的指标至多 $X^{1-\delta}$ 个 | `Conjectures.Goldbach.ChenSquareTargets` | **`+916`** | [`7d4ae00e`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7d4ae00ed603b3530580ed94dd15b9010e2db22d) |
+| **Theorem 2.2** | 对所有实数 $x \in [10^6, 10^{10}]$，成立显式切比雪夫单侧上界 $\psi(x) - x \le 0.94\sqrt{x}$ | `Conjectures.Cuts.Taska93f61f6c3eb4d1d76468480` | **`+673`** | [`79a45b49`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/79a45b49d2cc05d553937886b5477a94cc3f3156) |
 
-**数学内容**：记 $\text{chen}(p)$ 表示 $p$ 为素数且 $p + 2$ 至多有两个素因子（计重数）。证明存在 $\delta \in (0, 1)$ 与阈值 $T \in \mathbb{N}$，使得对任意 $X \ge T$，在 $[1, X]$ 中使 $6t^2 + 4$ 无法表示为两个陈素数之和的指标 $t$ 至多有 $X^{1 - \delta}$ 个。
+#### 证明依赖与工程架构
 
 ```mermaid
 flowchart LR
-    T1["Task763de5f8<br/>指标与筛选桥接引理"] --> C["Cut7efff205<br/>四前提形式化合流"]
-    T2["Task499aafec<br/>容许剩余类检验"] --> C
-    T3["Task29b8bb2a<br/>二进覆盖上界"] --> C
-    T4["Taskbce67d4a<br/>解析筛法核心输入"] --> C
-    C --> R["ChenSquareTargets<br/>+916 分 · 149秒通过内核核验"]
+    T1["Task763de5f8（87行）"] --> C["Cut7efff205<br/>四前提形式化合流"]
+    T2["Task499aafec（27行）"] --> C
+    T3["Task29b8bb2a（26行）"] --> C
+    T4["Taskbce67d4a（37,178行）"] --> C
+    C --> R["ChenSquareTargets<br/>Theorem 2.1 · +916分（149秒核验）"]
 ```
-
----
-
-### 2. 筛法区间 $[10^6, 10^{10}]$ 上的显式切比雪夫 $\psi$ 函数单侧上界（`+673` 分）
-
-- **任务编号**：`L-goldbach-cut-a93f61f6c3eb4d1d76468480`
-- **Lean 模块**：`Conjectures.Cuts.Taska93f61f6c3eb4d1d76468480`
-- **官方合并提交**：[`79a45b49`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/79a45b49d2cc05d553937886b5477a94cc3f3156)
-- **归档源码**：[`proofs/goldbach/proofs/Taska93f61f6c3eb4d1d76468480.lean`](proofs/goldbach/proofs/Taska93f61f6c3eb4d1d76468480.lean)
-
-**数学内容**：对所有实数 $x \in [10^6, 10^{10}]$，成立显式误差上界：
-
-$$\psi(x) - x \le 0.94 \sqrt{x}.$$
-
-**工程亮点**：在 $[10^6, 10^{10}]$ 上直接组合大型 `decide +kernel` 筛法证书极易触发官方 20 分钟内核重放超时限制。本证明通过零命名空间冲突审计与极简依赖导入（剔除冗余 `import Mathlib` 膨胀），精准拼接轻量级 190 KB 的 `[10^6, 10^8]` 证书（`Task72976370`）与 1,072 行的快速 `(10^8, 10^10]` 证书（`Taskf4668fac`），一次性通过官方洁净环境内核核验。
 
 ```mermaid
 flowchart LR
-    L["Task72976370<br/>10^6 <= x <= 10^8（190 KB）"] --> A["Taska93f61f6<br/>10^6 <= x <= 10^10<br/>+673 分 · 正式通过"]
-    H["Taskf4668fac<br/>10^8 < x <= 10^10（1,072 行）"] --> A
+    L["Task72976370<br/>10^6 <= x <= 10^8（190 KB）"] --> A["Taska93f61f6<br/>Theorem 2.2 · +673分<br/>极简依赖零冲突拼接"]
+    H["Taskf4668fac -> Task62a7d6af<br/>10^8 < x <= 10^10（1,072行）"] --> A
 ```
 
----
+### 其余 6 大专题独立证明与形式化归约（15 笔独立证明 + 38 笔拆题）
 
-## 七大研究专题贡献分布
-
-| 研究专题 | 正式证明 | 形式化拆题 | 合计 | 源码目录 |
-|---|---:|---:|---:|---|
-| **哥德巴赫猜想（Goldbach）** | 2 | 3 | **5** | [`proofs/goldbach/`](proofs/goldbach/) |
-| **对数秩猜想（Log-Rank）** | 5 | 11 | **16** | [`proofs/log-rank/`](proofs/log-rank/) |
-| **孪生素数（Twin Primes）** | 4 | 9 | **13** | [`proofs/twin-primes/`](proofs/twin-primes/) |
-| **正方形装箱（Square Packing）** | 4 | 9 | **13** | [`proofs/square-packing/`](proofs/square-packing/) |
-| **无三点共线（No-Three-In-Line）** | 1 | 3 | **4** | [`proofs/no-three-in-line/`](proofs/no-three-in-line/) |
-| **二次素数（Quadratic Primes）** | 1 | 2 | **3** | [`proofs/quadratic-primes/`](proofs/quadratic-primes/) |
-| **Joshi ABC** | 0 | 1 | **1** | [`proofs/joshi-abc/`](proofs/joshi-abc/) |
-| **总计** | **17** | **38** | **55** | 完整清单见 [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) |
+| 研究专题 | 正式证明 | 形式化拆题 | 主要数学内容 | 归档目录 |
+|---|---:|---:|---|---|
+| **哥德巴赫猜想（Goldbach）** | 2 | 3 | 平方稀疏双陈例外集（`+916`）、$[10^6, 10^{10}]$ 显式 $\psi$ 上界（`+673`） | [`proofs/goldbach/`](proofs/goldbach/) |
+| **对数秩猜想（Log-Rank）** | 5 | 11 | 布尔补矩阵秩界 `rank(J-M) <= rank(M)+1`；有界秩（$\le 100$）与有界列（$\le 1000$）单色矩形与覆盖界 | [`proofs/log-rank/`](proofs/log-rank/) |
+| **孪生素数（Twin Primes）** | 4 | 9 | 4 笔高次素数幂污染 $o(X)$ 渐近上界（涵盖 $\Lambda(n)\Lambda(n+2)$、$6n\pm 1$ 与间距 2/4，每篇 219–254 行） | [`proofs/twin-primes/`](proofs/twin-primes/) |
+| **正方形装箱（Square Packing）** | 4 | 9 | 17 单位正方形 $90^\circ$ 规范朝向、象限反射对称与中心距下界 $\|c_i - c_j\|^2 \ge 1$ | [`proofs/square-packing/`](proofs/square-packing/) |
+| **无三点共线（No-Three-In-Line）** | 1 | 3 | 整点网格贪心删点引理：$|T| \le |S| + \tau(T)$ | [`proofs/no-three-in-line/`](proofs/no-three-in-line/) |
+| **二次素数（Quadratic Primes）** | 1 | 2 | 光滑因子假设下 $n^2+1$ 的受限冯·曼戈尔特除数和上界 | [`proofs/quadratic-primes/`](proofs/quadratic-primes/) |
+| **Joshi ABC** | 0 | 1 | 平衡区间乘法 $abc$ 界形式化拆题 | [`proofs/joshi-abc/`](proofs/joshi-abc/) |
+| **总计** | **17** | **38** | **合计 55 笔上游 `main` 核验提交** | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) |
 
 ---
 
-## 仓库目录结构
+## AI 溯源、公理审计与诚实归属声明
 
-```text
-.
-├── README.md               # 英文主页（含双语导航）
-├── README.zh-CN.md         # 简体中文完整说明
-├── CONTRIBUTIONS.md        # 全部 55 笔核验提交速查索引（附官方 commit 链接）
-├── LICENSE                 # Apache 2.0 开源协议（与上游一致）
-└── proofs/
-    ├── goldbach/           # 哥德巴赫主证明（+916、+673）与拆题
-    ├── log-rank/           # 布尔矩阵秩与单色矩形相关证明及拆题
-    ├── twin-primes/        # 孪生素数筛法与素数间距归约
-    ├── square-packing/     # 17 正方形装箱排除引理与拆题
-    ├── no-three-in-line/   # 格点共线归约
-    ├── quadratic-primes/   # n^2 + 1 素因子下界归约
-    └── joshi-abc/          # abc 高度不等式拆题
+- **权威核验与公理边界**：所有 `.lean` 源码均原样提取自 `CGandGameEngineLearner/goldbach-proofs` `main` 分支已通过官方洁净环境 CI 的公开提交，零 `sorry`、零 `admit`、零自定义公理、账号零违纪记录（`strikes: 0`）。
+- **透明 AI 披露与上游致谢**：本批成果在人类主导的 AI 形式化工作流（Antigravity / Gemini 与 Codex）下完成并署名 `@wessell0`。论文与 [`provenance/metadata.json`](provenance/metadata.json) 严格区分：
+  - 其余 6 大专题的 **15 笔独立证明** 与全部 **38 笔形式化拆题归约** 为基于 Mathlib 的自包含开发；
+  - 哥德巴赫两项主定理（Theorem 2.1 与 Theorem 2.2）在合流与内核预算优化过程中复用了上游社区已核验的筛法/解析证书（`Cut7efff205`、`Taskbce67d4a`、`Task72976370`、`Task62a7d6af`、`Taskf4668fac`），其底层定理的学术功劳归属对应上游贡献者。
+
+---
+
+## 引用格式（BibTeX / `CITATION.cff`）
+
+可直接点击仓库右侧 **Cite this repository**，或使用以下 BibTeX：
+
+```bibtex
+@misc{wessell02026goldbach,
+  author       = {WESSELL0},
+  title        = {Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics: Proof Assembly, Kernel-Budget Optimization, and Formal Reductions},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://github.com/WESSELL0/goldbach-lean4-contributions}},
+  note         = {Preprint and 55-commit Lean 4 archive verified on CGandGameEngineLearner/goldbach-proofs (main)}
+}
 ```
-
----
-
-## 核验与开源合规说明
-
-- 本仓库 `proofs/` 中收录的所有 `.lean` 文件，均严格提取自上游仓库 `CGandGameEngineLearner/goldbach-proofs` `main` 分支中**已公开合并的核验提交**，不包含任何未通过审核的草稿或保密在审文件。
-- 如需完整复现内核检查，请克隆上游仓库 [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) 并按 [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) 中对应的 Lean 模块路径进行编译核验。
 
 ## 开源协议
 
-本项目遵循与上游一致的 **Apache License 2.0** 协议，详见 [LICENSE](LICENSE)。
+本项目沿用与上游一致的 **Apache License 2.0** 协议，详见 [LICENSE](LICENSE)。

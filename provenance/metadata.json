@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "project": "goldbach-lean4-contributions",
+  "author_github": "WESSELL0",
+  "author_commit_identity": "wessell0 <120013467+wessell0@users.noreply.github.com>",
+  "upstream_repository": "https://github.com/CGandGameEngineLearner/goldbach-proofs",
+  "platform_url": "https://www.goldbach.tech/",
+  "snapshot_date": "2026-12-01",
+  "leaderboard_snapshot": {
+    "rank": 10,
+    "total_contributors": 519,
+    "points": 1592,
+    "board": "All time",
+    "observed_at": "2026-11-30T12:28:00+08:00"
+  },
+  "verification": {
+    "verifier": "Goldbach Research authoritative clean-room Lean 4 CI (CheckLemma)",
+    "lean_toolchain": "Lean 4.36.0 + Mathlib (upstream pinned)",
+    "sorry_count": 0,
+    "admit_count": 0,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "custom_axioms": [],
+    "moderation_strikes": 0
+  },
+  "ai_disclosure": {
+    "assisted": true,
+    "workflow": "Human-directed AI theorem-proving & formalization sessions",
+    "models_and_harnesses": [
+      "Antigravity (gemini-4-neon)",
+      "Codex"
+    ],
+    "attribution_policy": "Standalone proofs (15 across Twin Primes, Log-Rank, Square Packing, No-Three-In-Line, and Quadratic Primes) and all 38 formal cuts are self-contained Mathlib developments. Flagship Goldbach theorems ChenSquareTargets and Taska93f61f6 assemble or compose previously verified upstream community certificates (Cut7efff205, Taskbce67d4a, Task72976370, Task62a7d6af, Taskf4668fac), whose credit belongs to their upstream authors."
+  },
+  "summary_counts": {
+    "total_verified_commits": 55,
+    "proofs": 17,
+    "cuts": 38,
+    "by_track": {
+      "goldbach": {
+        "Proof": 2,
+        "Cut": 3
+      },
+      "log-rank": {
+        "Proof": 5,
+        "Cut": 11
+      },
+      "twin-primes": {
+        "Proof": 4,
+        "Cut": 9
+      },
+      "square-packing": {
+        "Proof": 4,
+        "Cut": 9
+      },
+      "no-three-in-line": {
+        "Proof": 1,
+        "Cut": 3
+      },
+      "quadratic-primes": {
+        "Proof": 1,
+        "Cut": 2
+      },
+      "joshi-abc": {
+        "Proof": 0,
+        "Cut": 1
+      }
+    }
+  }
+}

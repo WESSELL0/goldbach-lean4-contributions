@@ -1,0 +1,309 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\commit}[2]{\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/#1}{\texttt{\small #2}}}
+
+\title[Machine-Verified Lean 4 Contributions to Goldbach Research]{%
+  Machine-Verified Lean 4 Contributions to Collaborative\\
+  Analytic Number Theory and Combinatorics:\\
+  Proof Assembly, Kernel-Budget Optimization, and Formal Reductions}
+
+\author{WESSELL0}
+\address{Independent Contributor, Goldbach Research (\url{https://www.goldbach.tech/})}
+\email{120013467+wessell0@users.noreply.github.com}
+\urladdr{https://github.com/WESSELL0/goldbach-lean4-contributions}
+
+\date{December 1, 2026}
+
+\subjclass[2020]{Primary 11P32, 68V20; Secondary 11N05, 11N36, 15A03, 05B40}
+\keywords{Lean 4, formal verification, Goldbach conjecture, Chen primes, explicit Chebyshev bounds, log-rank conjecture, twin primes, square packing, AI-assisted mathematics}
+
+\begin{document}
+
+\begin{abstract}
+We report a corpus of 55 machine-verified Lean~4 contributions---comprising 17 complete theorem proofs and 38 formal cut decompositions---accepted into the \texttt{main} branch of the collaborative open-problem repository \texttt{CGandGameEngineLearner/goldbach-proofs} (Goldbach Research) across all seven active mathematical tracks. All submissions passed authoritative clean-room Lean~4 kernel verification with zero \texttt{sorry} placeholders and rely exclusively on the standard Lean foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+
+On the Goldbach track, we highlight two flagship verified results: (i) the root theorem \lean{Conjectures.Goldbach.ChenSquareTargets} establishing a power-saving exceptional set for two-Chen-prime representations of sparse square targets $6t^2 + 4$, assembled in clean-room verification in 149 seconds; and (ii) the explicit one-sided Chebyshev bound $\psi(x) - x \le 0.94\sqrt{x}$ across the entire sieve range $10^6 \le x \le 10^{10}$ (\lean{Conjectures.Cuts.Taska93f61f6c3eb4d1d76468480}), achieved through minimal-import, zero-overlap certificate composition engineered to stay within the verifier's 20-minute kernel replay limit. Beyond Goldbach, we present 15 standalone verified proofs spanning higher prime-power contamination in twin-prime correlations, bounded-rank and complement-rank bounds for the log-rank conjecture, symmetry and distance normalizations for 17-square packing, greedy collinearity deletion for the no-three-in-line problem, and restricted divisor-sum bounds for quadratic primes $n^2+1$, together with 38 formal reductions. We conclude with a transparent statement-to-Lean anchor map, axiom audit, and AI provenance disclosure distinguishing self-contained proofs from assembled community modules.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Collaborative formalization platforms such as \emph{Goldbach Research}~\cite{goldbach-research} organize major open conjectures in analytic number theory and combinatorics into directed acyclic graphs of machine-checkable Lean~4 statements. Each open node is associated with a frozen Lean~4 type signature; contributors may either prove a node directly (optionally importing previously verified upstream modules) or submit a verified \emph{cut} decomposing a parent statement into logically sufficient child premises. Every accepted contribution is recompiled and kernel-checked from scratch in a clean-room CI environment before being committed directly to \texttt{main} in \texttt{CGandGameEngineLearner/goldbach-proofs}.
+
+This technical report documents all 55 verified commits authored under the GitHub identity \texttt{@wessell0} as of November 30, 2026, attaining rank~\#10 out of 519 contributors ($+1{,}592$ verified points) on the platform's all-time leaderboard. Every archived \texttt{.lean} file in the companion repository~\cite{wessell0-archive} is an exact snapshot extracted from a publicly merged upstream commit on \texttt{main}.
+
+\begin{table}[ht]
+\centering
+\caption{Distribution of the 55 verified upstream commits across all seven Goldbach Research tracks.}
+\label{tab:tracks}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+\textbf{Research Track} & \textbf{Proofs} & \textbf{Cuts} & \textbf{Total} & \textbf{Primary Mathematical Theme} \\
+\midrule
+Goldbach Conjecture & 2 & 3 & 5 & Sparse Chen squares; explicit $\psi(x)$ upper bound \\
+Log-Rank Conjecture & 5 & 11 & 16 & Boolean complement rank; bounded-rank covers \\
+Twin Primes & 4 & 9 & 13 & Prime-power contamination in $\Lambda(n)\Lambda(n+2)$ \\
+Square Packing & 4 & 9 & 13 & 17-square orientation, symmetry, center separation \\
+No-Three-In-Line & 1 & 3 & 4 & Lexicographic triple deletion on $[0,n)^2$ \\
+Quadratic Primes & 1 & 2 & 3 & Smooth-factor divisor sums for $n^2 + 1$ \\
+Joshi ABC & 0 & 1 & 1 & Balanced-range multiplicative $abc$ reduction \\
+\midrule
+\textbf{Total} & \textbf{17} & \textbf{38} & \textbf{55} & \textbf{All 7 active tracks covered} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Organization.}
+Section~\ref{sec:goldbach} presents the two flagship Goldbach theorems with exact mathematical statements and dependency architectures. Section~\ref{sec:kernel} details the kernel-replay engineering required to combine heavy sieve certificates under strict 20-minute clean-room verification limits. Section~\ref{sec:crosstrack} surveys the 15 standalone verified proofs and 38 formal cuts across the remaining six tracks. Section~\ref{sec:provenance} provides a full axiom audit, provenance disclosure, and upstream attribution, followed by the complete statement-to-Lean anchor table in Appendix~\ref{app:anchors}.
+
+\section{Flagship Goldbach Results}\label{sec:goldbach}
+
+\subsection{Two-Chen Exceptional Set on Sparse Square Targets}
+
+Following Chen's classical sieve framework~\cite{chen1973} and recent sparse-target refinements~\cite{sparse-chen-2025}, call a prime $p$ a \emph{Chen prime}, written $\operatorname{chen}(p)$, if $p+2$ has at most two prime factors counted with multiplicity (i.e., $\Omega(p+2) \le 2$, formalized in Mathlib as \lean{(p + 2).primeFactorsList.length <= 2}).
+
+\begin{theorem}[Power-saving Chen exceptions on $6t^2+4$; \lean{Conjectures.Goldbach.ChenSquareTargets}, \commit{7d4ae00ed603b3530580ed94dd15b9010e2db22d}{7d4ae00e}]\label{thm:chen-square}
+There exist $\delta \in (0,1)$ and $T \in \N$ such that for every integer $X \ge T$,
+\[
+  \#\Bigl\{\, t \in [1, X] \;\Big|\; \neg \exists\, p,q \in \N,\; \operatorname{chen}(p) \wedge \operatorname{chen}(q) \wedge p + q = 6t^2 + 4 \,\Bigr\}
+  \;\le\; X^{1-\delta}.
+\]
+\end{theorem}
+
+\begin{remark}[Assembly Architecture and Attribution]
+Theorem~\ref{thm:chen-square} is a root target ($+916$ points) resolved by cleanly assembling the four-premise cut \lean{Cut7efff205cefc119489df1080} with four independently verified upstream premise modules: three compact structural lemmas (\lean{Task763de5f8}, 87~lines; \lean{Task499aafec}, 27~lines; \lean{Task29b8bb2a}, 26~lines) and the 37{,}178-line analytic sieve certificate \lean{Taskbce67d4a}. Because all imported modules rely exclusively on pure analytic reasoning rather than large \lean{decide +kernel} tables, the final assembly passed clean-room verification in 149~seconds with zero namespace conflicts.
+\end{remark}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm and 14mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4pt, fill=blue!4},
+  cut/.style={draw, rounded corners=2pt, align=center, font=\footnotesize\bfseries, inner sep=5pt, fill=orange!10},
+  root/.style={draw, thick, rounded corners=2pt, align=center, font=\footnotesize\bfseries, inner sep=5pt, fill=green!10},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick}
+]
+  \node[box] (t1) {\lean{Task763de5f8} (87L)\\Index \& filter bridge};
+  \node[box, below=of t1] (t2) {\lean{Task499aafec} (27L)\\Admissible residue class};
+  \node[box, below=of t2] (t3) {\lean{Task29b8bb2a} (26L)\\Dyadic cover reduction};
+  \node[box, below=of t3] (t4) {\lean{Taskbce67d4a} (37{,}178L)\\Analytic Chen sieve input};
+
+  \node[cut, right=16mm of t2, yshift=-6mm] (c) {\lean{Cut7efff205}\\4-premise formal cut};
+  \node[root, right=14mm of c] (r) {\lean{ChenSquareTargets}\\Theorem~\ref{thm:chen-square}\\($+916$ pts, 149s)};
+
+  \draw[arr] (t1.east) -- (c.west);
+  \draw[arr] (t2.east) -- (c.west);
+  \draw[arr] (t3.east) -- (c.west);
+  \draw[arr] (t4.east) -- (c.west);
+  \draw[arr] (c.east) -- (r.west);
+\end{tikzpicture}
+\caption{Formal dependency graph for Theorem~\ref{thm:chen-square} (\lean{Conjectures.Goldbach.ChenSquareTargets}).}
+\label{fig:chen-dag}
+\end{figure}
+
+\subsection{Explicit One-Sided Chebyshev $\psi$ Upper Bound on $[10^6, 10^{10}]$}
+
+Explicit finite-range estimates for the Chebyshev function $\psi(x) = \sum_{n \le x} \Lambda(n)$ of the B{\"u}the form $|\psi(x) - x| \le 0.94\sqrt{x}$~\cite{buthe2016,buthe2018} form foundational inputs to unconditional Mertens and prime-counting bounds.
+
+\begin{theorem}[Explicit one-sided $\psi$ upper bound; \lean{Conjectures.Cuts.Taska93f61f6c3eb4d1d76468480}, \commit{79a45b49d2cc05d553937886b5477a94cc3f3156}{79a45b49}]\label{thm:psi-upper}
+For every real number $x$ satisfying $10^6 \le x \le 10^{10}$,
+\[
+  \psi(x) - x \;\le\; 0.94\sqrt{x}.
+\]
+\end{theorem}
+
+\begin{proof}[Formal Proof Structure]
+Given $x \in [10^6, 10^{10}]$, we split on whether $x \le 10^8$:
+\begin{enumerate}[leftmargin=2em]
+  \item If $10^6 \le x \le 10^8$, the two-sided verified certificate \lean{Task7297637066adea8289a754b2} yields $|\psi(x) - x| \le 0.94\sqrt{x}$, from which \lean{abs\_le.mp} extracts the upper inequality $\psi(x) - x \le 0.94\sqrt{x}$.
+  \item If $10^8 < x \le 10^{10}$, the verified upper certificate \lean{Taskf4668fac2076ce0c1029ce04} directly gives $\psi(x) - x \le 0.94\sqrt{x} \wedge 10^8 < x$, whose first projection closes the goal.
+\end{enumerate}
+The entire formalization occupies 10 lines of Lean~4 without \lean{import Mathlib}, relying strictly on the transitive Mathlib imports already loaded by the two constituent certificates.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=5pt, fill=blue!4},
+  root/.style={draw, thick, rounded corners=2pt, align=center, font=\footnotesize\bfseries, inner sep=5pt, fill=green!10},
+  arr/.style={-{Stealth[length=2.2mm]}, semithick}
+]
+  \node[box] (lo) {\lean{Task72976370}\\$10^6 \le x \le 10^8$\\(2{,}777L, 190~KB, \lean{PsiFinite.*})};
+  \node[box, below=8mm of lo] (hi) {\lean{Taskf4668fac} $\to$ \lean{Task62a7d6af}\\$10^8 < x \le 10^{10}$\\(1{,}072L + 11{,}603L, \lean{Fast1e8 / Goldbach456})};
+  \node[root, right=20mm of lo, yshift=-11mm] (res) {\lean{Taska93f61f6}\\Theorem~\ref{thm:psi-upper}\\$10^6 \le x \le 10^{10}$ ($+673$ pts)};
+
+  \draw[arr] (lo.east) -- (res.west);
+  \draw[arr] (hi.east) -- (res.west);
+\end{tikzpicture}
+\caption{Minimal-import, zero-overlap composition for Theorem~\ref{thm:psi-upper}.}
+\label{fig:psi-dag}
+\end{figure}
+
+\section{Kernel-Replay Budget Engineering}\label{sec:kernel}
+
+A subtle systems constraint arises in clean-room formal verification when composing computationally intensive sieve certificates. In Goldbach Research's verifier (\texttt{CheckLemma.lean}), the kernel checker replays \emph{every constant in the transitive import closure} of all imported project modules within a single hard timeout of 20~minutes (\texttt{KERNEL\_VERIFY\_SECONDS = 1200}).
+
+Empirical verification runs revealed the following bottleneck:
+\begin{itemize}[leftmargin=1.5em]
+  \item The high-range certificate \lean{Task62a7d6af} ($[10^9, 10^{10}]$, 11{,}603~lines, 2.03~MB, containing 808 \lean{decide +kernel} steps) consumes approximately 18--19~minutes of kernel replay time on its own.
+  \item Naively combining \lean{Task62a7d6af} with a full $[10^8, 10^9]$ sieve module (either \lean{Taskd0712c4c} or \lean{Task8f8c825b}) consistently exceeded the 20-minute replay ceiling and failed with timeout.
+  \item Once \lean{Taskf4668fac} proved $(10^8, 10^{10}]$ in only 1{,}072~lines on top of \lean{Task62a7d6af} via compact packed histograms, pairing it with the compact 190~KB certificate \lean{Task72976370} ($[10^6, 10^8]$)---after statically auditing zero top-level declaration and namespace overlaps (\lean{PsiFinite.*} vs.\ \lean{Fast1e8}/\lean{Goldbach456}) and omitting the monolithic \lean{import Mathlib}---kept total kernel replay safely inside the 20-minute budget, yielding acceptance for Theorem~\ref{thm:psi-upper} ($+673$ points) and also verifying the child certificate \lean{Task6aedbdd9} in 1{,}149~seconds (19m~09s).
+\end{itemize}
+
+This experience highlights a general principle for large-scale formalization repositories: \emph{dependency-graph replay cost is additive across imported computational certificates}, making compact certificate selection, namespace hygiene, and minimal imports essential engineering tools.
+
+\section{Cross-Track Standalone Proofs and Formal Reductions}\label{sec:crosstrack}
+
+Beyond the two flagship Goldbach proofs, our corpus includes 15 self-contained Lean~4 proofs (totaling over 1{,}700 lines of original tactic proofs) and 38 formal cut decompositions across all seven research tracks. We summarize the mathematical content of each group below.
+
+\subsection{Twin Primes: Higher Prime-Power Contamination Bounds (4 Proofs, 9 Cuts)}
+
+In circle-method and sieve approaches to the twin-prime conjecture, weighted correlations $\sum \Lambda(n)\Lambda(n+2)$ must be separated into genuine twin-prime pairs $(p, p+2)$ and higher prime-power contamination terms where at least one argument is a proper prime power $p^k$ ($k \ge 2$). We formalized four self-contained asymptotic upper bounds showing that the contamination is $o(X)$:
+
+\begin{proposition}[Prime-power contamination in twin-prime correlations]\label{prop:twin-contam}
+For every $\varepsilon > 0$, there exists $N \in \N$ such that for all $X \ge N$:
+\begin{enumerate}[leftmargin=2em]
+  \item (\lean{Task33c66e23}, 226L, \commit{96a6e06ac91cb70cbab3bc64cf2b84f482e63af8}{96a6e06a})
+  $\displaystyle\sum_{\substack{n \le X \\ \neg(\operatorname{Prime}(n)\wedge \operatorname{Prime}(n+2))}} \Lambda(n)\Lambda(n+2) \le \varepsilon X$.
+  \item (\lean{Task41287dcb}, 219L, \commit{9a03f5b42109eb53b2024a9f5b34cb76d4c9f2a6}{9a03f5b4})
+  The same $o(X)$ bound restricted to the dyadic interval $n \in (X, 2X]$.
+  \item (\lean{Task80f2f72f}, 254L, \commit{ff12d610b71a3ea4f519055247d26552472bb219}{ff12d610})
+  The dyadic $6n \pm 1$ specialization:
+  $\displaystyle\sum_{\substack{n \in (X, 2X] \\ \neg(\operatorname{Prime}(6n-1)\wedge \operatorname{Prime}(6n+1))}} \Lambda(6n-1)\Lambda(6n+1) \le \varepsilon X$.
+  \item (\lean{Taskc85ca674}, 231L, \commit{de5e9589a0938958e98d6df52876a73c9a836f19}{de5e9589})
+  The joint dyadic contamination bound for prime-gap shifts $+2$ and $+4$.
+\end{enumerate}
+\end{proposition}
+
+Each proof bounds the number of proper prime powers up to $2X$ by $O(\sqrt{X}\log X)$ and estimates individual terms by $(\log(2X+4))^2$, yielding an explicit $O(\sqrt{X}\log^3 X)$ decay that is eventually below $\varepsilon X$. Nine accompanying verified cuts reduce prime-gap and admissible-triple targets to pure prime-pair correlations.
+
+\subsection{Log-Rank Conjecture: Complement Rank and Bounded Regimes (5 Proofs, 11 Cuts)}
+
+Motivated by Lovett's $O(\sqrt{\operatorname{rank}(M)})$ monochromatic rectangle framework~\cite{lovett2016} and its sub-square-root target exponent $\alpha = 49999/100000$, we proved five standalone structural lemmas for real Boolean matrices $M \in \{0,1\}^{m \times n}$:
+
+\begin{proposition}[Boolean matrix rank and bounded-regime rectangles]\label{prop:logrank}
+Let $M \in \{0,1\}^{m \times n}$ be a real matrix with entries in $\{0,1\}$, and let $M' = J - M$ denote its entrywise complement ($M'_{ij} = 1 - M_{ij}$).
+\begin{enumerate}[leftmargin=2em]
+  \item (\lean{Task5400ba53}, 28L, \commit{dd3b34e2b5f1f1c603e827320cf38d58cd8461ee}{dd3b34e2}; \lean{Taskc2a46505}, 37L, \commit{9a0f284458301b403efc9e7b76b9b783bf31c28a}{9a0f2844})
+  $\operatorname{rank}(M') \le \operatorname{rank}(M) + 1$ and $\operatorname{rank}(M) \le \operatorname{rank}(M') + 1$.
+  \item (\lean{Task2effa942}, 56L, \commit{ce6b4fb5b75b0ff0cfd6c1934a37459ef9385476}{ce6b4fb5})
+  For $C \ge 11$, $m, n > 0$, $n \le 1000$, and $\operatorname{rank}(M) \ge 1$, $M$ contains a monochromatic rectangle $A \times B$ satisfying $mn \le |A||B|\cdot 2^{C\cdot \operatorname{rank}(M)^{\alpha}}$.
+  \item (\lean{Taskbe98100f}, 143L, \commit{29a38c34dae63f91d694a34ddf367d25db55ca10}{29a38c34})
+  For $C \ge 101$, $1000 < m \le n$, and $1 \le \operatorname{rank}(M) \le 100$, $M$ contains a monochromatic rectangle satisfying the same target area lower bound (via a column-basis pigeonhole bound of at most $2^{\operatorname{rank}(M)}$ distinct rows).
+  \item (\lean{Task75529b79}, 139L, \commit{cf2a8c0e5e67b2a2a7f4a93ab6f6dc3aa67d2a40}{cf2a8c0e})
+  For $C \ge 101$ and $\operatorname{rank}(M) \le 100$, $M$ admits a monochromatic rectangle cover of size at most $2^{C\cdot \operatorname{rank}(M)^{\alpha}}$.
+\end{enumerate}
+\end{proposition}
+
+Eleven companion verified cuts isolate the high-rank, sparse-density, and large-dimension frontiers ($m,n > 1000$, $\operatorname{rank}(M) > 100$ or $> 500$, 1-density $\le 1/2$).
+
+\subsection{Square Packing: Canonical Geometry for 17 Unit Squares (4 Proofs, 9 Cuts)}
+
+For the 17-unit-square packing problem in a container of side $s \in \{4.661,\, 4.67553\}$~\cite{friedman2009}, we proved four geometric normalization theorems (77--116 lines each; commits \commit{3c0caf734aa3f680e30cab363f552dd81e8c1b0b}{3c0caf73}, \commit{0473a4b21aa1a885c72b830448dcbbbfefe0743d}{0473a4b2}, \commit{2592d21276b9537f4036a590943a75fd0e5e1fb8}{2592d212}, \commit{1acb407d5cfc2e1994e69d6d38102275a09d97f4}{1acb407d}):
+\begin{itemize}[leftmargin=1.5em]
+  \item Rotating each unit square about its own center by a multiple of $90^\circ$ preserves containment and non-overlap while enforcing canonical orientation $a_i \ge |b_i|$ on its unit direction vector $(a_i, b_i)$.
+  \item Global reflection symmetry places the center of square~0 in the lower-left quadrant $[0, s/2]^2$.
+  \item Pairwise interior-disjointness of unit squares implies the Euclidean center separation inequality $(x_i - x_j)^2 + (y_i - y_j)^2 \ge 1$ for all $i \ne j$.
+\end{itemize}
+Nine verified cuts factor these normalizations out of the open exclusion frontiers.
+
+\subsection{No-Three-In-Line, Quadratic Primes, and Joshi ABC (2 Proofs, 6 Cuts)}
+
+\begin{proposition}[Combinatorial and arithmetic reductions]\label{prop:other}
+\leavevmode
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Collinear-triple deletion} (\lean{Task3141d69c}, 95L, \commit{bf91f3bc300c6187ef5f01f0bd1f111fd331c460}{bf91f3bc}): Every finite grid subset $T \subseteq [0,n)^2$ contains a subset $S \subseteq T$ with no three collinear points such that $|T| \le |S| + \tau(T)$, where $\tau(T)$ counts strictly lexicographically ordered collinear triples in $T$.
+  \item \emph{Smooth quadratic-prime divisor bound} (\lean{Task333636d7}, 22L, \commit{46269c545a0b16f898130f2a57d5692fb7af6fcb}{46269c54}): For every $X \ge 1$, if every prime divisor $p \mid n^2 + 1$ for $n \in (X, 2X]$ satisfies $p^{1000} \le n^{1323}$, then
+  \[
+    \sum_{n \in (X, 2X]} \log(n^2 + 1)
+    \;\le\;
+    \sum_{n \in (X, 2X]} \sum_{\substack{d \mid n^2+1 \\ d^{1000} \le (2X)^{1323}}} \Lambda(d).
+  \]
+  \item \emph{Formal cuts}: Three collinearity-deletion cuts on \texttt{no-three-in-line}, two Chebyshev divisor-sum cuts on \texttt{quadratic-primes}, and one balanced-range multiplicative $abc$ cut (\commit{87d9f9b7095090317d89061002b079769bfb01b6}{87d9f9b7}) on \texttt{joshi-abc}.
+\end{enumerate}
+\end{proposition}
+
+\section{Verification Protocol, Axiom Audit, and AI Provenance}\label{sec:provenance}
+
+\paragraph{Clean-Room Verification and Axiom Audit.}
+Every commit archived in this repository was verified by Goldbach Research's automated clean-room Lean~4 CI pipeline prior to publication on \texttt{CGandGameEngineLearner/goldbach-proofs} (\texttt{main}). The checker enforces:
+\begin{itemize}[leftmargin=1.5em]
+  \item Exact definitional equality between each submitted theorem type and the platform's frozen statement hash (\texttt{statement\_sha256}).
+  \item Zero \texttt{sorry}, zero \texttt{admit}, zero \texttt{native\_decide}/\texttt{bv\_decide}, and no custom axioms: every theorem depends only on Lean~4's standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+  \item Zero redeclared or conflicting constants across the full imported project environment.
+\end{itemize}
+
+\paragraph{AI Disclosure and Honest Attribution.}
+In accordance with emerging transparency norms for AI-assisted formal mathematics~\cite{goldbach-research}, we explicitly disclose that these Lean~4 proofs, cut decompositions, and dependency audits were developed through human-directed AI agent workflows (primarily Antigravity / Gemini and Codex agent sessions) under the GitHub identity \texttt{@wessell0}. Importantly:
+\begin{itemize}[leftmargin=1.5em]
+  \item The 15 standalone proofs in Section~\ref{sec:crosstrack} and all 38 formal cut decompositions are self-contained Lean~4 developments built directly on Mathlib.
+  \item The two flagship Goldbach results (Theorems~\ref{thm:chen-square} and~\ref{thm:psi-upper}) build upon previously verified upstream community certificates (including \lean{Cut7efff205}, \lean{Taskbce67d4a}, \lean{Task72976370}, \lean{Task62a7d6af}, and \lean{Taskf4668fac}); full credit for those imported analytic and sieve certificates belongs to their respective upstream contributors in \texttt{CGandGameEngineLearner/goldbach-proofs}.
+\end{itemize}
+Machine-readable metadata and theorem-to-commit mappings are provided in \texttt{provenance/metadata.json} and \texttt{provenance/formalization.yaml}.
+
+\appendix
+
+\section{Statement-to-Lean Anchor Table}\label{app:anchors}
+
+Table~\ref{tab:anchors} anchors all 17 verified proofs in the corpus to their exact Lean~4 module names, line counts, and immutable upstream commit hashes on \texttt{CGandGameEngineLearner/goldbach-proofs} (\texttt{main}). The complete 55-commit index (including all 38 formal cuts) is maintained in \texttt{CONTRIBUTIONS.md} and \texttt{provenance/formalization.yaml}.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{Exact statement-to-Lean anchor map for all 17 verified proofs authored by \texttt{@wessell0}.}
+\label{tab:anchors}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+\textbf{Track} & \textbf{Lean 4 Declaration} & \textbf{Lines} & \textbf{Commit} \\
+\midrule
+Goldbach & \lean{Conjectures.Goldbach.ChenSquareTargets} & 17 & \commit{7d4ae00ed603b3530580ed94dd15b9010e2db22d}{7d4ae00e} \\
+Goldbach & \lean{Conjectures.Cuts.Taska93f61f6c3eb4d1d76468480} & 10 & \commit{79a45b49d2cc05d553937886b5477a94cc3f3156}{79a45b49} \\
+Log-Rank & \lean{Conjectures.Cuts.Task75529b7975e1b7f69dd6bf06} & 139 & \commit{cf2a8c0e5e67b2a2a7f4a93ab6f6dc3aa67d2a40}{cf2a8c0e} \\
+Log-Rank & \lean{Conjectures.Cuts.Taskbe98100f2426aec907b61fda} & 143 & \commit{29a38c34dae63f91d694a34ddf367d25db55ca10}{29a38c34} \\
+Log-Rank & \lean{Conjectures.Cuts.Task2effa942ccc7cc39de69597b} & 56 & \commit{ce6b4fb5b75b0ff0cfd6c1934a37459ef9385476}{ce6b4fb5} \\
+Log-Rank & \lean{Conjectures.Cuts.Taskc2a4650598fbb9be1349f2f2} & 37 & \commit{9a0f284458301b403efc9e7b76b9b783bf31c28a}{9a0f2844} \\
+Log-Rank & \lean{Conjectures.Cuts.Task5400ba537e7d29138aafacb0} & 28 & \commit{dd3b34e2b5f1f1c603e827320cf38d58cd8461ee}{dd3b34e2} \\
+Twin Primes & \lean{Conjectures.Cuts.Task33c66e23a699d69a8e4fdcff} & 226 & \commit{96a6e06ac91cb70cbab3bc64cf2b84f482e63af8}{96a6e06a} \\
+Twin Primes & \lean{Conjectures.Cuts.Task80f2f72fecbf9edacaafd286} & 254 & \commit{ff12d610b71a3ea4f519055247d26552472bb219}{ff12d610} \\
+Twin Primes & \lean{Conjectures.Cuts.Taskc85ca6741b099d1330b9c8da} & 231 & \commit{de5e9589a0938958e98d6df52876a73c9a836f19}{de5e9589} \\
+Twin Primes & \lean{Conjectures.Cuts.Task41287dcb348940361406fd06} & 219 & \commit{9a03f5b42109eb53b2024a9f5b34cb76d4c9f2a6}{9a03f5b4} \\
+Square Packing & \lean{Conjectures.Cuts.Taskbac103ba98cefa2947e422f8} & 103 & \commit{3c0caf734aa3f680e30cab363f552dd81e8c1b0b}{3c0caf73} \\
+Square Packing & \lean{Conjectures.Cuts.Taskc7fbfd94a6a2fc8b67b4a9b7} & 103 & \commit{0473a4b21aa1a885c72b830448dcbbbfefe0743d}{0473a4b2} \\
+Square Packing & \lean{Conjectures.Cuts.Task0b4ac18e8a55a2a7ef127ac8} & 116 & \commit{2592d21276b9537f4036a590943a75fd0e5e1fb8}{2592d212} \\
+Square Packing & \lean{Conjectures.Cuts.Task9c8a345ad3b3949fbcbc4f30} & 77 & \commit{1acb407d5cfc2e1994e69d6d38102275a09d97f4}{1acb407d} \\
+No-Three-In-Line & \lean{Conjectures.Cuts.Task3141d69cdb8abf1aab82f954} & 95 & \commit{bf91f3bc300c6187ef5f01f0bd1f111fd331c460}{bf91f3bc} \\
+Quadratic Primes & \lean{Conjectures.Cuts.Task333636d78ab4716cf027f21f} & 22 & \commit{46269c545a0b16f898130f2a57d5692fb7af6fcb}{46269c54} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

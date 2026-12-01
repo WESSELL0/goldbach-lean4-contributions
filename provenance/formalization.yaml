@@ -1,0 +1,500 @@
+# Machine-readable statement-to-Lean anchor map for WESSELL0/goldbach-lean4-contributions
+upstream_repo: CGandGameEngineLearner/goldbach-proofs
+branch: main
+paper: paper/main.tex
+entries:
+  - task_id: L-goldbach-cut-a93f61f6c3eb4d1d76468480
+    track: goldbach
+    kind: proof
+    lean_module: Conjectures.Cuts.Taska93f61f6c3eb4d1d76468480
+    upstream_commit: 79a45b49d2cc05d553937886b5477a94cc3f3156
+    upstream_file: lean/Conjectures/Cuts/Taska93f61f6c3eb4d1d76468480.lean
+    archive_file: proofs/goldbach/proofs/Taska93f61f6c3eb4d1d76468480.lean
+    lines: 10
+    merged_at: "2026-11-30 12:26:38 +0800"
+  - task_id: L-goldbach-chen-square-targets
+    track: goldbach
+    kind: proof
+    lean_module: Conjectures.Goldbach.ChenSquareTargets
+    upstream_commit: 7d4ae00ed603b3530580ed94dd15b9010e2db22d
+    upstream_file: lean/Conjectures/Goldbach/ChenSquareTargets.lean
+    archive_file: proofs/goldbach/proofs/ChenSquareTargets.lean
+    lines: 17
+    merged_at: "2026-11-30 11:16:14 +0800"
+  - task_id: L-log-rank-cut-75529b7975e1b7f69dd6bf06
+    track: log-rank
+    kind: proof
+    lean_module: Conjectures.Cuts.Task75529b7975e1b7f69dd6bf06
+    upstream_commit: cf2a8c0e5e67b2a2a7f4a93ab6f6dc3aa67d2a40
+    upstream_file: lean/Conjectures/Cuts/Task75529b7975e1b7f69dd6bf06.lean
+    archive_file: proofs/log-rank/proofs/Task75529b7975e1b7f69dd6bf06.lean
+    lines: 139
+    merged_at: "2026-11-29 22:08:42 +0800"
+  - task_id: L-twin-primes-cut-c4f900e803b1ac4face86c85
+    track: twin-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutaa91e600524f073575d961cf
+    upstream_commit: bb593cbfa03f0e5c2ed50e118f8929d5d2153696
+    upstream_file: lean/Conjectures/Cuts/Cutaa91e600524f073575d961cf.lean
+    archive_file: proofs/twin-primes/cuts/Cutaa91e600524f073575d961cf.lean
+    lines: 38
+    merged_at: "2026-11-29 22:06:00 +0800"
+  - task_id: L-square-packing-cut-7702bc39b6c821dc8604866d
+    track: square-packing
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut717020c43ae8d5419ff9a1de
+    upstream_commit: e26abe727caee307c5cb67a89c19772e877704d9
+    upstream_file: lean/Conjectures/Cuts/Cut717020c43ae8d5419ff9a1de.lean
+    archive_file: proofs/square-packing/cuts/Cut717020c43ae8d5419ff9a1de.lean
+    lines: 40
+    merged_at: "2026-11-29 22:01:17 +0800"
+  - task_id: L-square-packing-cut-8bc7f7bd362692ba803e3a9e
+    track: square-packing
+    kind: cut
+    lean_module: Conjectures.Cuts.Cuta1dfc662ca18bed3a2a3b5ae
+    upstream_commit: c226da7239765bb8f76328664d9d146116a3d624
+    upstream_file: lean/Conjectures/Cuts/Cuta1dfc662ca18bed3a2a3b5ae.lean
+    archive_file: proofs/square-packing/cuts/Cuta1dfc662ca18bed3a2a3b5ae.lean
+    lines: 37
+    merged_at: "2026-11-29 21:54:13 +0800"
+  - task_id: L-log-rank-cut-5822aabfe7fead9bc3a9eebe
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cuta12b2216ab335b449b003492
+    upstream_commit: 5f92efdface3439f9adce0e56071a041330f9dc2
+    upstream_file: lean/Conjectures/Cuts/Cuta12b2216ab335b449b003492.lean
+    archive_file: proofs/log-rank/cuts/Cuta12b2216ab335b449b003492.lean
+    lines: 38
+    merged_at: "2026-11-29 21:40:50 +0800"
+  - task_id: L-twin-primes-cut-33c66e23a699d69a8e4fdcff
+    track: twin-primes
+    kind: proof
+    lean_module: Conjectures.Cuts.Task33c66e23a699d69a8e4fdcff
+    upstream_commit: 96a6e06ac91cb70cbab3bc64cf2b84f482e63af8
+    upstream_file: lean/Conjectures/Cuts/Task33c66e23a699d69a8e4fdcff.lean
+    archive_file: proofs/twin-primes/proofs/Task33c66e23a699d69a8e4fdcff.lean
+    lines: 226
+    merged_at: "2026-11-29 21:28:27 +0800"
+  - task_id: L-log-rank-cut-9e941b022365b3662d343a05
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut90398818402bae3b65374c8b
+    upstream_commit: 16787be0902550f8282eb3b5797932692badb39e
+    upstream_file: lean/Conjectures/Cuts/Cut90398818402bae3b65374c8b.lean
+    archive_file: proofs/log-rank/cuts/Cut90398818402bae3b65374c8b.lean
+    lines: 41
+    merged_at: "2026-11-29 21:24:13 +0800"
+  - task_id: L-twin-primes-cut-7be44c68a133958f2679816c
+    track: twin-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut2b99a47c3d3fbadee67ab8ab
+    upstream_commit: 7b12410542a1b5bd62838f92a3f1019955ca60d2
+    upstream_file: lean/Conjectures/Cuts/Cut2b99a47c3d3fbadee67ab8ab.lean
+    archive_file: proofs/twin-primes/cuts/Cut2b99a47c3d3fbadee67ab8ab.lean
+    lines: 34
+    merged_at: "2026-11-29 21:23:02 +0800"
+  - task_id: L-square-packing-cut-eaba00af83f507684ae8ca76
+    track: square-packing
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut5aceb171589835069327a745
+    upstream_commit: d213f85587900fba68f695200e672a944b95006e
+    upstream_file: lean/Conjectures/Cuts/Cut5aceb171589835069327a745.lean
+    archive_file: proofs/square-packing/cuts/Cut5aceb171589835069327a745.lean
+    lines: 38
+    merged_at: "2026-11-29 21:08:31 +0800"
+  - task_id: L-twin-primes-cut-ec0fcc8e596b82a953459c43
+    track: twin-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut66d94d37cba615793f211d9c
+    upstream_commit: af4e1dcfb11bce7d64364406e2031d03665b916a
+    upstream_file: lean/Conjectures/Cuts/Cut66d94d37cba615793f211d9c.lean
+    archive_file: proofs/twin-primes/cuts/Cut66d94d37cba615793f211d9c.lean
+    lines: 45
+    merged_at: "2026-11-29 21:06:27 +0800"
+  - task_id: L-log-rank-cut-47c8afb1808f1862aa9b998b
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut51eec1f1a114ca6236193b21
+    upstream_commit: 88ab145b3dd1854937041a3ca318083344e45d80
+    upstream_file: lean/Conjectures/Cuts/Cut51eec1f1a114ca6236193b21.lean
+    archive_file: proofs/log-rank/cuts/Cut51eec1f1a114ca6236193b21.lean
+    lines: 74
+    merged_at: "2026-11-29 21:06:27 +0800"
+  - task_id: L-log-rank-cut-be98100f2426aec907b61fda
+    track: log-rank
+    kind: proof
+    lean_module: Conjectures.Cuts.Taskbe98100f2426aec907b61fda
+    upstream_commit: 29a38c34dae63f91d694a34ddf367d25db55ca10
+    upstream_file: lean/Conjectures/Cuts/Taskbe98100f2426aec907b61fda.lean
+    archive_file: proofs/log-rank/proofs/Taskbe98100f2426aec907b61fda.lean
+    lines: 143
+    merged_at: "2026-11-29 20:58:33 +0800"
+  - task_id: L-no-three-in-line-cut-5c48f74b5a9b8c8f73eab0b5
+    track: no-three-in-line
+    kind: cut
+    lean_module: Conjectures.Cuts.Cuta924f93aec47b44bf49568da
+    upstream_commit: 9b08647d527a017e15187fffeb767e5b4806cadd
+    upstream_file: lean/Conjectures/Cuts/Cuta924f93aec47b44bf49568da.lean
+    archive_file: proofs/no-three-in-line/cuts/Cuta924f93aec47b44bf49568da.lean
+    lines: 43
+    merged_at: "2026-11-29 20:56:44 +0800"
+  - task_id: L-log-rank-cut-5919d74417a6732ebd424b77
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut0232a4e90f3162ed02cde8e3
+    upstream_commit: 9a7716df1816998e3cce4590e2278f6f40d93352
+    upstream_file: lean/Conjectures/Cuts/Cut0232a4e90f3162ed02cde8e3.lean
+    archive_file: proofs/log-rank/cuts/Cut0232a4e90f3162ed02cde8e3.lean
+    lines: 40
+    merged_at: "2026-11-29 20:54:18 +0800"
+  - task_id: L-square-packing-cut-e2c228ecb9ae03adf4633406
+    track: square-packing
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutfb3ac6bfcffb714902a04272
+    upstream_commit: 63f66f56f0352932a3cccdd55fde028f6933871d
+    upstream_file: lean/Conjectures/Cuts/Cutfb3ac6bfcffb714902a04272.lean
+    archive_file: proofs/square-packing/cuts/Cutfb3ac6bfcffb714902a04272.lean
+    lines: 34
+    merged_at: "2026-11-29 20:54:18 +0800"
+  - task_id: L-square-packing-cut-d05382df77c730336648285a
+    track: square-packing
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutbf81ec3ae432a11c83ac0053
+    upstream_commit: 238edc1938431ce66664fb9ce3f22b916ec4804a
+    upstream_file: lean/Conjectures/Cuts/Cutbf81ec3ae432a11c83ac0053.lean
+    archive_file: proofs/square-packing/cuts/Cutbf81ec3ae432a11c83ac0053.lean
+    lines: 49
+    merged_at: "2026-11-29 20:37:07 +0800"
+  - task_id: L-twin-primes-cut-7df6488493d0cbde5cd8f7d8
+    track: twin-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutacdafce618a2540f452dd933
+    upstream_commit: 693c59fa0c843273ffed2c9ea5c3f84edf521d9b
+    upstream_file: lean/Conjectures/Cuts/Cutacdafce618a2540f452dd933.lean
+    archive_file: proofs/twin-primes/cuts/Cutacdafce618a2540f452dd933.lean
+    lines: 40
+    merged_at: "2026-11-29 20:37:07 +0800"
+  - task_id: L-log-rank-cut-5919d74417a6732ebd424b77
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutd2dddaaaa9477d7fbe80477e
+    upstream_commit: 17a5c1bb96062f8506ce66992999e55e3aa8bf4a
+    upstream_file: lean/Conjectures/Cuts/Cutd2dddaaaa9477d7fbe80477e.lean
+    archive_file: proofs/log-rank/cuts/Cutd2dddaaaa9477d7fbe80477e.lean
+    lines: 39
+    merged_at: "2026-11-29 20:31:31 +0800"
+  - task_id: L-square-packing-cut-bac103ba98cefa2947e422f8
+    track: square-packing
+    kind: proof
+    lean_module: Conjectures.Cuts.Taskbac103ba98cefa2947e422f8
+    upstream_commit: 3c0caf734aa3f680e30cab363f552dd81e8c1b0b
+    upstream_file: lean/Conjectures/Cuts/Taskbac103ba98cefa2947e422f8.lean
+    archive_file: proofs/square-packing/proofs/Taskbac103ba98cefa2947e422f8.lean
+    lines: 103
+    merged_at: "2026-11-29 20:28:50 +0800"
+  - task_id: L-twin-primes-cut-9b7b0df0b283f626411c346a
+    track: twin-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut4ada184741274c65ace51e0d
+    upstream_commit: e6a651fe2ec3dd8e47a0cf7963193c82f58bebe9
+    upstream_file: lean/Conjectures/Cuts/Cut4ada184741274c65ace51e0d.lean
+    archive_file: proofs/twin-primes/cuts/Cut4ada184741274c65ace51e0d.lean
+    lines: 31
+    merged_at: "2026-11-29 20:28:06 +0800"
+  - task_id: L-log-rank-cut-300927f4066854188d64f912
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut3b1bb3064c4db853f56d4b38
+    upstream_commit: 9b7ba2f334145c143dcfe5681c0b1b42c6afa0c3
+    upstream_file: lean/Conjectures/Cuts/Cut3b1bb3064c4db853f56d4b38.lean
+    archive_file: proofs/log-rank/cuts/Cut3b1bb3064c4db853f56d4b38.lean
+    lines: 41
+    merged_at: "2026-11-29 20:27:15 +0800"
+  - task_id: L-square-packing-cut-32a50befccc6c78550099f21
+    track: square-packing
+    kind: cut
+    lean_module: Conjectures.Cuts.Cuta52eeb897f3c3f6af1702bc6
+    upstream_commit: cc962a2c6bb73c93b4400eacb57d714d40dae910
+    upstream_file: lean/Conjectures/Cuts/Cuta52eeb897f3c3f6af1702bc6.lean
+    archive_file: proofs/square-packing/cuts/Cuta52eeb897f3c3f6af1702bc6.lean
+    lines: 46
+    merged_at: "2026-11-29 20:26:14 +0800"
+  - task_id: L-log-rank-cut-2effa942ccc7cc39de69597b
+    track: log-rank
+    kind: proof
+    lean_module: Conjectures.Cuts.Task2effa942ccc7cc39de69597b
+    upstream_commit: ce6b4fb5b75b0ff0cfd6c1934a37459ef9385476
+    upstream_file: lean/Conjectures/Cuts/Task2effa942ccc7cc39de69597b.lean
+    archive_file: proofs/log-rank/proofs/Task2effa942ccc7cc39de69597b.lean
+    lines: 56
+    merged_at: "2026-11-29 20:26:14 +0800"
+  - task_id: L-twin-primes-cut-80f2f72fecbf9edacaafd286
+    track: twin-primes
+    kind: proof
+    lean_module: Conjectures.Cuts.Task80f2f72fecbf9edacaafd286
+    upstream_commit: ff12d610b71a3ea4f519055247d26552472bb219
+    upstream_file: lean/Conjectures/Cuts/Task80f2f72fecbf9edacaafd286.lean
+    archive_file: proofs/twin-primes/proofs/Task80f2f72fecbf9edacaafd286.lean
+    lines: 254
+    merged_at: "2026-11-29 20:23:53 +0800"
+  - task_id: L-log-rank-cut-f343e789811aac62c6475928
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut2c5a79504c69e9129c45d25d
+    upstream_commit: 869cc25a6d6ca24e82cbad6229fa130cad605619
+    upstream_file: lean/Conjectures/Cuts/Cut2c5a79504c69e9129c45d25d.lean
+    archive_file: proofs/log-rank/cuts/Cut2c5a79504c69e9129c45d25d.lean
+    lines: 40
+    merged_at: "2026-11-29 20:23:05 +0800"
+  - task_id: L-square-packing-cut-c7fbfd94a6a2fc8b67b4a9b7
+    track: square-packing
+    kind: proof
+    lean_module: Conjectures.Cuts.Taskc7fbfd94a6a2fc8b67b4a9b7
+    upstream_commit: 0473a4b21aa1a885c72b830448dcbbbfefe0743d
+    upstream_file: lean/Conjectures/Cuts/Taskc7fbfd94a6a2fc8b67b4a9b7.lean
+    archive_file: proofs/square-packing/proofs/Taskc7fbfd94a6a2fc8b67b4a9b7.lean
+    lines: 103
+    merged_at: "2026-11-29 20:20:09 +0800"
+  - task_id: L-twin-primes-cut-5c5792a29777c38bb6cb6312
+    track: twin-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut533fb3c09eebd844fea9044f
+    upstream_commit: abc2ccdab64de49e62d1d1494d82b48a8fba9681
+    upstream_file: lean/Conjectures/Cuts/Cut533fb3c09eebd844fea9044f.lean
+    archive_file: proofs/twin-primes/cuts/Cut533fb3c09eebd844fea9044f.lean
+    lines: 59
+    merged_at: "2026-11-29 20:18:56 +0800"
+  - task_id: L-log-rank-cut-c2a4650598fbb9be1349f2f2
+    track: log-rank
+    kind: proof
+    lean_module: Conjectures.Cuts.Taskc2a4650598fbb9be1349f2f2
+    upstream_commit: 9a0f284458301b403efc9e7b76b9b783bf31c28a
+    upstream_file: lean/Conjectures/Cuts/Taskc2a4650598fbb9be1349f2f2.lean
+    archive_file: proofs/log-rank/proofs/Taskc2a4650598fbb9be1349f2f2.lean
+    lines: 37
+    merged_at: "2026-11-29 20:18:10 +0800"
+  - task_id: L-square-packing-cut-5742ee12c0c81806dd794a69
+    track: square-packing
+    kind: cut
+    lean_module: Conjectures.Cuts.Cuta519a4494b4f396ce5b4c838
+    upstream_commit: 3e227399a3f6c1b5e0e64065bf3b8b0ad39ec0c6
+    upstream_file: lean/Conjectures/Cuts/Cuta519a4494b4f396ce5b4c838.lean
+    archive_file: proofs/square-packing/cuts/Cuta519a4494b4f396ce5b4c838.lean
+    lines: 46
+    merged_at: "2026-11-29 20:18:10 +0800"
+  - task_id: L-log-rank-cut-d1db39cc14b17eeb5980147f
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutf73d44d398ea6ad8d911519e
+    upstream_commit: b790942f1cbfbf9993eb03c5781e2e9d54a3a227
+    upstream_file: lean/Conjectures/Cuts/Cutf73d44d398ea6ad8d911519e.lean
+    archive_file: proofs/log-rank/cuts/Cutf73d44d398ea6ad8d911519e.lean
+    lines: 89
+    merged_at: "2026-11-29 20:12:32 +0800"
+  - task_id: L-twin-primes-admissible-triple-unconditional
+    track: twin-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut9948f7c4805e6540ba81a81d
+    upstream_commit: ec3a24a813a6e84fb2681b2ebebae3cb8aed39eb
+    upstream_file: lean/Conjectures/Cuts/Cut9948f7c4805e6540ba81a81d.lean
+    archive_file: proofs/twin-primes/cuts/Cut9948f7c4805e6540ba81a81d.lean
+    lines: 26
+    merged_at: "2026-11-29 20:11:32 +0800"
+  - task_id: L-twin-primes-cut-c85ca6741b099d1330b9c8da
+    track: twin-primes
+    kind: proof
+    lean_module: Conjectures.Cuts.Taskc85ca6741b099d1330b9c8da
+    upstream_commit: de5e9589a0938958e98d6df52876a73c9a836f19
+    upstream_file: lean/Conjectures/Cuts/Taskc85ca6741b099d1330b9c8da.lean
+    archive_file: proofs/twin-primes/proofs/Taskc85ca6741b099d1330b9c8da.lean
+    lines: 231
+    merged_at: "2026-11-29 20:10:41 +0800"
+  - task_id: L-square-packing-cut-0b4ac18e8a55a2a7ef127ac8
+    track: square-packing
+    kind: proof
+    lean_module: Conjectures.Cuts.Task0b4ac18e8a55a2a7ef127ac8
+    upstream_commit: 2592d21276b9537f4036a590943a75fd0e5e1fb8
+    upstream_file: lean/Conjectures/Cuts/Task0b4ac18e8a55a2a7ef127ac8.lean
+    archive_file: proofs/square-packing/proofs/Task0b4ac18e8a55a2a7ef127ac8.lean
+    lines: 116
+    merged_at: "2026-11-29 20:08:14 +0800"
+  - task_id: L-twin-primes-gap-at-most-four
+    track: twin-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutda43428982a9c838ce06c029
+    upstream_commit: f3e1d9ee1b1035868c2aef1bcb629a1032406fc2
+    upstream_file: lean/Conjectures/Cuts/Cutda43428982a9c838ce06c029.lean
+    archive_file: proofs/twin-primes/cuts/Cutda43428982a9c838ce06c029.lean
+    lines: 49
+    merged_at: "2026-11-29 20:06:12 +0800"
+  - task_id: L-goldbach-cut-e22c4f20618cd15feed93ada
+    track: goldbach
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutec62fca5e64036510a2b5cde
+    upstream_commit: 98efbabd6a01663015add6c0a922f3422ed75730
+    upstream_file: lean/Conjectures/Cuts/Cutec62fca5e64036510a2b5cde.lean
+    archive_file: proofs/goldbach/cuts/Cutec62fca5e64036510a2b5cde.lean
+    lines: 44
+    merged_at: "2026-11-29 20:05:09 +0800"
+  - task_id: L-log-rank-cut-5d4349545a648525ab4ae359
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut983967eda3d0a1d9d187b733
+    upstream_commit: 7981cfb2f4039d67acac7910d974bd0123f18ab6
+    upstream_file: lean/Conjectures/Cuts/Cut983967eda3d0a1d9d187b733.lean
+    archive_file: proofs/log-rank/cuts/Cut983967eda3d0a1d9d187b733.lean
+    lines: 44
+    merged_at: "2026-11-29 20:04:01 +0800"
+  - task_id: L-quadratic-primes-lpf-first-increment
+    track: quadratic-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut9973b443f7400e0858a337fa
+    upstream_commit: e4853b758e06686c06a9ae61d6f3f39ff0f68be4
+    upstream_file: lean/Conjectures/Cuts/Cut9973b443f7400e0858a337fa.lean
+    archive_file: proofs/quadratic-primes/cuts/Cut9973b443f7400e0858a337fa.lean
+    lines: 30
+    merged_at: "2026-11-29 11:59:38 +0000"
+  - task_id: L-square-packing-cut-5a6444126b8c34740e20c9de
+    track: square-packing
+    kind: cut
+    lean_module: Conjectures.Cuts.Cuta0008efad000d1d177326e19
+    upstream_commit: a5f0fd3c91cc1e2b031ddd898f2ba25075544535
+    upstream_file: lean/Conjectures/Cuts/Cuta0008efad000d1d177326e19.lean
+    archive_file: proofs/square-packing/cuts/Cuta0008efad000d1d177326e19.lean
+    lines: 49
+    merged_at: "2026-11-29 11:57:46 +0000"
+  - task_id: L-log-rank-cut-cc3c7d303c982c66ce2a11a1
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutcbf9182a2e9fe1aa8ab7cbcd
+    upstream_commit: 059049d7f5e5a1e0e50f58b3021ad0e287ee2b14
+    upstream_file: lean/Conjectures/Cuts/Cutcbf9182a2e9fe1aa8ab7cbcd.lean
+    archive_file: proofs/log-rank/cuts/Cutcbf9182a2e9fe1aa8ab7cbcd.lean
+    lines: 41
+    merged_at: "2026-11-29 07:58:20 +0000"
+  - task_id: L-square-packing-cut-9c8a345ad3b3949fbcbc4f30
+    track: square-packing
+    kind: proof
+    lean_module: Conjectures.Cuts.Task9c8a345ad3b3949fbcbc4f30
+    upstream_commit: 1acb407d5cfc2e1994e69d6d38102275a09d97f4
+    upstream_file: lean/Conjectures/Cuts/Task9c8a345ad3b3949fbcbc4f30.lean
+    archive_file: proofs/square-packing/proofs/Task9c8a345ad3b3949fbcbc4f30.lean
+    lines: 77
+    merged_at: "2026-11-29 07:49:27 +0000"
+  - task_id: L-twin-primes-cut-41287dcb348940361406fd06
+    track: twin-primes
+    kind: proof
+    lean_module: Conjectures.Cuts.Task41287dcb348940361406fd06
+    upstream_commit: 9a03f5b42109eb53b2024a9f5b34cb76d4c9f2a6
+    upstream_file: lean/Conjectures/Cuts/Task41287dcb348940361406fd06.lean
+    archive_file: proofs/twin-primes/proofs/Task41287dcb348940361406fd06.lean
+    lines: 219
+    merged_at: "2026-11-29 07:46:08 +0000"
+  - task_id: L-no-three-in-line-cut-4c6195914a662a32b15f90ee
+    track: no-three-in-line
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut4feb494746a4653ecd36436a
+    upstream_commit: 0bb02e731e2a6cfc873a2618fd134d440207993f
+    upstream_file: lean/Conjectures/Cuts/Cut4feb494746a4653ecd36436a.lean
+    archive_file: proofs/no-three-in-line/cuts/Cut4feb494746a4653ecd36436a.lean
+    lines: 44
+    merged_at: "2026-11-29 07:39:51 +0000"
+  - task_id: L-square-packing-cut-999e869c421b8b37974bf782
+    track: square-packing
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut1b3452b2fc675bb9d79df1d9
+    upstream_commit: bc3cf1164cf2769609e9ed8b0faa64d980682ffb
+    upstream_file: lean/Conjectures/Cuts/Cut1b3452b2fc675bb9d79df1d9.lean
+    archive_file: proofs/square-packing/cuts/Cut1b3452b2fc675bb9d79df1d9.lean
+    lines: 30
+    merged_at: "2026-11-29 07:31:47 +0000"
+  - task_id: L-goldbach-cut-ffdf90e0d72f0b8ab84c9056
+    track: goldbach
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutfe7a3cfc45d8b0b2f882119f
+    upstream_commit: ea1e605bfcebf97527e3fbba32152f75a7d44005
+    upstream_file: lean/Conjectures/Cuts/Cutfe7a3cfc45d8b0b2f882119f.lean
+    archive_file: proofs/goldbach/cuts/Cutfe7a3cfc45d8b0b2f882119f.lean
+    lines: 26
+    merged_at: "2026-11-29 07:26:46 +0000"
+  - task_id: L-quadratic-primes-cut-333636d78ab4716cf027f21f
+    track: quadratic-primes
+    kind: proof
+    lean_module: Conjectures.Cuts.Task333636d78ab4716cf027f21f
+    upstream_commit: 46269c545a0b16f898130f2a57d5692fb7af6fcb
+    upstream_file: lean/Conjectures/Cuts/Task333636d78ab4716cf027f21f.lean
+    archive_file: proofs/quadratic-primes/proofs/Task333636d78ab4716cf027f21f.lean
+    lines: 22
+    merged_at: "2026-11-29 07:22:13 +0000"
+  - task_id: L-log-rank-cut-5400ba537e7d29138aafacb0
+    track: log-rank
+    kind: proof
+    lean_module: Conjectures.Cuts.Task5400ba537e7d29138aafacb0
+    upstream_commit: dd3b34e2b5f1f1c603e827320cf38d58cd8461ee
+    upstream_file: lean/Conjectures/Cuts/Task5400ba537e7d29138aafacb0.lean
+    archive_file: proofs/log-rank/proofs/Task5400ba537e7d29138aafacb0.lean
+    lines: 28
+    merged_at: "2026-11-29 06:53:31 +0000"
+  - task_id: L-log-rank-cut-3ff67cbd1b4279e71265f456
+    track: log-rank
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutbc626dd829b4fab408b6416f
+    upstream_commit: 7be43804fafac17cfa232295f2eea0b74e300e90
+    upstream_file: lean/Conjectures/Cuts/Cutbc626dd829b4fab408b6416f.lean
+    archive_file: proofs/log-rank/cuts/Cutbc626dd829b4fab408b6416f.lean
+    lines: 43
+    merged_at: "2026-11-29 06:42:51 +0000"
+  - task_id: L-quadratic-primes-lpf-baseline
+    track: quadratic-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut3518a78d6c3ef2389da9b421
+    upstream_commit: a490a53aa5b8a960caf99ad4aad5d91844e4e567
+    upstream_file: lean/Conjectures/Cuts/Cut3518a78d6c3ef2389da9b421.lean
+    archive_file: proofs/quadratic-primes/cuts/Cut3518a78d6c3ef2389da9b421.lean
+    lines: 31
+    merged_at: "2026-11-29 06:33:48 +0000"
+  - task_id: L-twin-primes-cut-082c3fd5d3c1653f53361b47
+    track: twin-primes
+    kind: cut
+    lean_module: Conjectures.Cuts.Cutc49aa8e85644bfd465f48ccf
+    upstream_commit: 3e78fd5accd63a1086af8709f15db531811ecbc5
+    upstream_file: lean/Conjectures/Cuts/Cutc49aa8e85644bfd465f48ccf.lean
+    archive_file: proofs/twin-primes/cuts/Cutc49aa8e85644bfd465f48ccf.lean
+    lines: 67
+    merged_at: "2026-11-29 06:30:09 +0000"
+  - task_id: L-joshi-abc-cut-0309ca5f8596af58aa5cdb06
+    track: joshi-abc
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut5a06b6ff98cdba605884ee83
+    upstream_commit: 87d9f9b7095090317d89061002b079769bfb01b6
+    upstream_file: lean/Conjectures/Cuts/Cut5a06b6ff98cdba605884ee83.lean
+    archive_file: proofs/joshi-abc/cuts/Cut5a06b6ff98cdba605884ee83.lean
+    lines: 57
+    merged_at: "2026-11-29 06:25:52 +0000"
+  - task_id: L-goldbach-cut-c15f754f9b98ecac5edc0bbd
+    track: goldbach
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut62ca7e1581bbff4acfdd0169
+    upstream_commit: 791665d90198f70791861d597d070e159df0441d
+    upstream_file: lean/Conjectures/Cuts/Cut62ca7e1581bbff4acfdd0169.lean
+    archive_file: proofs/goldbach/cuts/Cut62ca7e1581bbff4acfdd0169.lean
+    lines: 28
+    merged_at: "2026-11-29 06:25:13 +0000"
+  - task_id: L-no-three-in-line-cut-3141d69cdb8abf1aab82f954
+    track: no-three-in-line
+    kind: proof
+    lean_module: Conjectures.Cuts.Task3141d69cdb8abf1aab82f954
+    upstream_commit: bf91f3bc300c6187ef5f01f0bd1f111fd331c460
+    upstream_file: lean/Conjectures/Cuts/Task3141d69cdb8abf1aab82f954.lean
+    archive_file: proofs/no-three-in-line/proofs/Task3141d69cdb8abf1aab82f954.lean
+    lines: 95
+    merged_at: "2026-11-29 06:24:54 +0000"
+  - task_id: L-no-three-in-line-cut-0eaf95a5c43f9cbd1c54161a
+    track: no-three-in-line
+    kind: cut
+    lean_module: Conjectures.Cuts.Cut4f6e2980036a3ba878a39252
+    upstream_commit: 6343bff5e1cf84eac71d771a591c120a9b3a206c
+    upstream_file: lean/Conjectures/Cuts/Cut4f6e2980036a3ba878a39252.lean
+    archive_file: proofs/no-three-in-line/cuts/Cut4f6e2980036a3ba878a39252.lean
+    lines: 33
+    merged_at: "2026-11-29 06:11:37 +0000"

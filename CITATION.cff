@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics"
+message: "If you reference this formalization archive or technical report, please cite it as below."
+type: software
+authors:
+  - alias: WESSELL0
+    email: 120013467+wessell0@users.noreply.github.com
+repository-code: "https://github.com/WESSELL0/goldbach-lean4-contributions"
+url: "https://www.goldbach.tech/"
+abstract: >-
+  A machine-verified archive and technical report documenting 55 accepted Lean 4 commits
+  (17 complete theorem proofs and 38 formal cut decompositions) merged into
+  CGandGameEngineLearner/goldbach-proofs across all seven Goldbach Research tracks,
+  including Conjectures.Goldbach.ChenSquareTargets (+916 pts) and
+  Conjectures.Cuts.Taska93f61f6c3eb4d1d76468480 (+673 pts).
+keywords:
+  - lean4
+  - formal-mathematics
+  - goldbach-conjecture
+  - analytic-number-theory
+  - theorem-proving
+  - ai-assisted-mathematics
+license: Apache-2.0
+date-released: "2026-12-01"

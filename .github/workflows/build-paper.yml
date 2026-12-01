@@ -1,0 +1,48 @@
+name: Build Formalization Paper PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "paper/**"
+      - ".github/workflows/build-paper.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build_latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX manuscript (amsart + BibTeX)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: paper
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Prepare PDF artifact
+        run: cp paper/main.pdf paper.pdf
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: goldbach-formalization-paper-pdf
+          path: paper.pdf
+
+      - name: Publish latest paper PDF release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: paper-latest
+          name: "Latest Preprint PDF (amsart)"
+          body: >-
+            Automatically compiled `amsart` PDF manuscript for
+            **Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics**.
+            See [`paper/main.tex`](https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/paper/main.tex)
+            and [`provenance/formalization.yaml`](https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/provenance/formalization.yaml).
+          files: paper.pdf
+          make_latest: true
