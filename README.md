@@ -6,8 +6,9 @@
 
 **Author:** Yihan Wang (*School of Management, Xi'an Jiaotong University* · GitHub: [`@WESSELL0`](https://github.com/WESSELL0)) · **Date:** December 1, 2026 · **MSC 2020:** `11P32`, `68V20`, `11N05`, `11N36`, `15A03`, `05B40`
 
-[English](README.md) · [简体中文导读](README.zh-CN.md) · [Read Paper (PDF)](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf) · [LaTeX Source (`amsart`)](paper/main.tex) · [Full 55-Commit Index](CONTRIBUTIONS.md)
+[English](README.md) · [简体中文导读](README.zh-CN.md) · [Project Page](https://wessell0.github.io/goldbach-lean4-contributions/) · [Read Paper (PDF)](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf) · [Engineering Playbook](PLAYBOOK.md) · [Audit Toolkit](toolkit/) · [Full 55-Commit Index](CONTRIBUTIONS.md)
 
+[![Project Page](https://img.shields.io/badge/Project%20Page-Live%20Site-1D4ED8?style=flat-square&logo=githubpages&logoColor=white)](https://wessell0.github.io/goldbach-lean4-contributions/)
 [![Paper PDF](https://img.shields.io/badge/Preprint-Download%20PDF-B91C1C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf)
 [![Build Paper](https://github.com/WESSELL0/goldbach-lean4-contributions/actions/workflows/build-paper.yml/badge.svg)](https://github.com/WESSELL0/goldbach-lean4-contributions/actions/workflows/build-paper.yml)
 [![Lean 4](https://img.shields.io/badge/Lean%204-0%20sorry%20%7C%20Standard%20Axioms-2F6F4E?style=flat-square&logo=lean&logoColor=white)](provenance/metadata.json)
@@ -61,6 +62,55 @@ flowchart LR
 | **Quadratic Primes** | 1 | 2 | Restricted von Mangoldt divisor-sum upper bound for smooth $n^2+1$ | [`proofs/quadratic-primes/`](proofs/quadratic-primes/) |
 | **Joshi ABC** | 0 | 1 | Balanced-range multiplicative $abc$ reduction | [`proofs/joshi-abc/`](proofs/joshi-abc/) |
 | **Total** | **17** | **38** | **55 upstream verified commits** | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) |
+
+---
+
+## Pre-Submission Audit Toolkit & Engineering Playbook
+
+To make the verification engineering behind these 55 zero-strike commits reusable for other Lean 4 / Goldbach Research contributors, this repository includes a practical **[`PLAYBOOK.md`](PLAYBOOK.md)** and three zero-dependency Python 3 audit tools under [`toolkit/`](toolkit/):
+
+| Script | Purpose | Quick Command |
+|---|---|---|
+| [`toolkit/guard_check.py`](toolkit/guard_check.py) | Rejects `sorry`/`admit`, custom `axiom`, `native_decide`, `maxHeartbeats` overrides, `import Mathlib`, and flags `a%b` notation traps | `python3 toolkit/guard_check.py path/to/Proof.lean` |
+| [`toolkit/overlap_audit.py`](toolkit/overlap_audit.py) | Inspects transitive import closures for fully-qualified declaration collisions and counts `decide +kernel` calls against the 20-min clean-room replay budget | `python3 toolkit/overlap_audit.py --lean-root ../goldbach-proofs/lean ModA.lean ModB.lean` |
+| [`toolkit/cut_scanner.py`](toolkit/cut_scanner.py) | Scans `research/gaps.json` and `lean/Conjectures/Cuts/` to surface near-closed formal cuts with 0–1 open premises | `python3 toolkit/cut_scanner.py ../goldbach-proofs --max-open 1` |
+
+---
+
+## Repository Structure
+
+```text
+.
+├── docs/
+│   └── index.html                # GitHub Pages academic project page
+├── toolkit/
+│   ├── guard_check.py            # Pre-submission Lean 4 hygiene & axiom guard
+│   ├── overlap_audit.py          # Transitive collision & decide+kernel budget audit
+│   └── cut_scanner.py            # Near-closed formal cut scanner
+├── paper/
+│   ├── main.tex                  # Standard AMS (amsart) manuscript source
+│   └── references.bib            # BibTeX bibliography
+├── provenance/
+│   ├── metadata.json             # AI disclosure, axiom audit & verification metadata
+│   └── formalization.yaml        # Machine-readable 55-commit statement-to-Lean map
+├── proofs/                       # Exact archived .lean snapshots from upstream main
+│   ├── goldbach/
+│   ├── log-rank/
+│   ├── twin-primes/
+│   ├── square-packing/
+│   ├── no-three-in-line/
+│   ├── quadratic-primes/
+│   └── joshi-abc/
+├── .github/workflows/
+│   └── build-paper.yml           # Auto-compiles paper/main.tex -> paper.pdf release
+├── PLAYBOOK.md                   # Lean 4 kernel-budget & zero-strike engineering guide
+├── CITATION.cff                  # GitHub native citation metadata
+├── .zenodo.json                  # Zenodo DOI archival metadata
+├── CONTRIBUTIONS.md              # Human-readable 55-commit index
+├── README.md                     # Paper landing page (English)
+├── README.zh-CN.md               # 中文论文导读主页
+└── LICENSE                       # Apache License 2.0
+```
 
 ---
 

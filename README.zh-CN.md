@@ -6,8 +6,9 @@
 
 **作者：** 王祎晗（Yihan Wang），西安交通大学管理学院（GitHub：[`@WESSELL0`](https://github.com/WESSELL0)） · **日期：** 2026 年 12 月 1 日 · **MSC 2020：** `11P32`, `68V20`, `11N05`, `11N36`, `15A03`, `05B40`
 
-[English](README.md) · [简体中文导读](README.zh-CN.md) · [下载论文 PDF](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf) · [LaTeX 源码（`amsart`）](paper/main.tex) · [全部 55 笔提交索引](CONTRIBUTIONS.md)
+[English](README.md) · [简体中文导读](README.zh-CN.md) · [学术项目主页](https://wessell0.github.io/goldbach-lean4-contributions/) · [下载论文 PDF](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf) · [工程实战手册](PLAYBOOK.md) · [开源预检工具集](toolkit/) · [全部 55 笔提交索引](CONTRIBUTIONS.md)
 
+[![Project Page](https://img.shields.io/badge/学术主页-GitHub%20Pages-1D4ED8?style=flat-square&logo=githubpages&logoColor=white)](https://wessell0.github.io/goldbach-lean4-contributions/)
 [![Paper PDF](https://img.shields.io/badge/学术预印本-下载%20PDF-B91C1C?style=flat-square&logo=adobeacrobatreader&logoColor=white)](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf)
 [![Build Paper](https://github.com/WESSELL0/goldbach-lean4-contributions/actions/workflows/build-paper.yml/badge.svg)](https://github.com/WESSELL0/goldbach-lean4-contributions/actions/workflows/build-paper.yml)
 [![Lean 4](https://img.shields.io/badge/Lean%204-零%20sorry%20%7C%20仅标准公理-2F6F4E?style=flat-square&logo=lean&logoColor=white)](provenance/metadata.json)
@@ -66,6 +67,18 @@ flowchart LR
 | **二次素数（Quadratic Primes）** | 1 | 2 | 光滑因子假设下 $n^2+1$ 的受限冯·曼戈尔特除数和上界 | [`proofs/quadratic-primes/`](proofs/quadratic-primes/) |
 | **Joshi ABC** | 0 | 1 | 平衡区间乘法 $abc$ 界形式化拆题 | [`proofs/joshi-abc/`](proofs/joshi-abc/) |
 | **总计** | **17** | **38** | **合计 55 笔上游 `main` 核验提交** | [`CONTRIBUTIONS.md`](CONTRIBUTIONS.md) |
+
+---
+
+## 开源预检工具集与工程实战手册（`toolkit/` & `PLAYBOOK.md`）
+
+我们将 55 笔零违纪（`strikes: 0`）提交背后的 Lean 4 内核预算评估与预检流程封装为了一份实战指南 **[`PLAYBOOK.md`](PLAYBOOK.md)** 与 3 个零第三方依赖的 Python 3 审计脚本（位于 [`toolkit/`](toolkit/)），可直接复用于其他 Lean 4 / Goldbach Research 贡献：
+
+| 工具脚本 | 功能说明 | 示例命令 |
+|---|---|---|
+| [`toolkit/guard_check.py`](toolkit/guard_check.py) | 拦截 `sorry`/`admit`、自定义 `axiom`、`native_decide`、`maxHeartbeats`、`import Mathlib` 及 `a%b` 写法陷阱 | `python3 toolkit/guard_check.py path/to/Proof.lean` |
+| [`toolkit/overlap_audit.py`](toolkit/overlap_audit.py) | 审计传递导入闭包中的全限定声明冲突，并统计 `decide +kernel` 次数以预估 20 分钟洁净室内核重放预算 | `python3 toolkit/overlap_audit.py --lean-root ../goldbach-proofs/lean ModA.lean ModB.lean` |
+| [`toolkit/cut_scanner.py`](toolkit/cut_scanner.py) | 扫描 `research/gaps.json` 与 `lean/Conjectures/Cuts/`，定位仅剩 0–1 个未证前提的临界拆题节点 | `python3 toolkit/cut_scanner.py ../goldbach-proofs --max-open 1` |
 
 ---
 

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics — Yihan Wang</title>
+  <meta name="description" content="Preprint, 55 verified Lean 4 commits (Top 10 / 519 on Goldbach Research), kernel-replay budget engineering analysis, and open-source pre-submission audit toolkit by Yihan Wang (School of Management, Xi'an Jiaotong University).">
+  <style>
+    :root {
+      --bg: #fcfcfa;
+      --surface: #ffffff;
+      --surface-alt: #f5f6f8;
+      --ink: #171c26;
+      --muted: #525d6e;
+      --border: #e3e7ee;
+      --accent: #1d4ed8;
+      --accent-dark: #1e40af;
+      --emerald: #047857;
+      --amber: #b45309;
+      --crimson: #b91c1c;
+      --code-bg: #111827;
+      --code-fg: #e5e7eb;
+      --radius: 10px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero */
+    header.hero {
+      padding: 56px 0 38px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      line-height: 1.22;
+      font-weight: 700;
+      margin: 0 auto 12px;
+      max-width: 860px;
+      color: #0f172a;
+    }
+
+    .subtitle {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0 auto 22px;
+      max-width: 720px;
+    }
+
+    .authors {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .affiliation {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .msc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .msc code {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: #991b1b; }
+
+    .btn-dark {
+      background: #111827;
+      border-color: #111827;
+      color: #ffffff;
+    }
+    .btn-dark:hover { background: #1f2937; }
+
+    /* Metric strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 28px 0 12px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .metric-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .metric-val.gold { color: var(--amber); }
+    .metric-val.green { color: var(--emerald); }
+    .metric-val.blue { color: var(--accent); }
+
+    .metric-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    /* Sections */
+    main { padding: 18px 0 64px; }
+
+    section {
+      margin-top: 38px;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: #0f172a;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 22px 0 8px;
+      color: #1e293b;
+    }
+
+    p { margin: 0 0 14px; }
+
+    .abstract-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Theorem cards */
+    .theorem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .theorem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .theorem-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--accent-dark);
+      border: 1px solid #bfdbfe;
+      white-space: nowrap;
+    }
+
+    .tag-pts {
+      background: #fffbeb;
+      color: var(--amber);
+      border-color: #fde68a;
+    }
+
+    .math-stmt {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0 14px;
+      border: 1px solid var(--border);
+    }
+
+    .meta-row {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .meta-row code, p code, td code, li code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    .diagram-wrap {
+      margin: 12px 0 4px;
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      overflow-x: auto;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .status-pass { color: var(--emerald); font-weight: 600; }
+    .status-fail { color: var(--crimson); font-weight: 600; }
+
+    /* Code block */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      margin: 12px 0;
+    }
+
+    pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Callout */
+    .callout {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--emerald);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      font-size: 0.94rem;
+    }
+
+    .callout ul { margin: 8px 0 0; padding-left: 20px; }
+    .callout li { margin-bottom: 6px; }
+
+    /* BibTeX */
+    .bib-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .copy-btn {
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .copy-btn:hover { background: var(--surface-alt); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 780px) {
+      .metrics { grid-template-columns: repeat(2, 1fr); }
+      .theorem-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">Lean 4 · Machine-Verified Archive · 0 sorry · Standard Axioms Only</div>
+      <h1>Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics</h1>
+      <p class="subtitle">Proof Assembly, Kernel-Budget Optimization, and Formal Cut Decompositions</p>
+      <div class="authors">
+        <strong>Yihan Wang</strong>
+        (<a href="https://github.com/WESSELL0">@WESSELL0</a>)
+      </div>
+      <div class="affiliation">
+        School of Management, Xi'an Jiaotong University · December 1, 2026
+      </div>
+      <div class="msc">
+        <strong>MSC 2020:</strong>
+        <code>11P32</code> <code>68V20</code> <code>11N05</code> <code>11N36</code> <code>15A03</code> <code>05B40</code>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf">Paper (PDF)</a>
+        <a class="btn btn-dark" href="https://github.com/WESSELL0/goldbach-lean4-contributions">GitHub Repository</a>
+        <a class="btn" href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/PLAYBOOK.md">Engineering Playbook</a>
+        <a class="btn" href="https://github.com/WESSELL0/goldbach-lean4-contributions/tree/main/toolkit">Audit Toolkit</a>
+        <a class="btn" href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commits/main/?author=wessell0">55 Upstream Commits</a>
+        <a class="btn" href="https://www.goldbach.tech/">Goldbach Research (#10)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="metrics">
+      <div class="metric-card">
+        <div class="metric-val blue">#10 / 519</div>
+        <div class="metric-label">All-Time Standing (Nov 30, 2026)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val gold">+1,592 pts</div>
+        <div class="metric-label">Official Verified Points</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val">55 Commits</div>
+        <div class="metric-label">17 Proofs + 38 Formal Cuts (7 Tracks)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-val green">0 sorry · 0 strikes</div>
+        <div class="metric-label">Standard Lean 4 Axioms Only</div>
+      </div>
+    </div>
+
+    <section id="abstract">
+      <h2>Abstract</h2>
+      <div class="abstract-box">
+        <p>
+          We present an <code>amsart</code> technical report, an exact 55-commit Lean 4 source archive, machine-readable provenance, and an open-source pre-submission audit toolkit derived from collaborative formalization work on <a href="https://www.goldbach.tech/"><strong>Goldbach Research</strong></a> (<a href="https://github.com/CGandGameEngineLearner/goldbach-proofs"><code>CGandGameEngineLearner/goldbach-proofs</code></a>, <code>main</code>). All 55 submissions—comprising <strong>17 complete theorem proofs</strong> and <strong>38 formal cut decompositions</strong> across all seven active research tracks—passed authoritative clean-room Lean 4 kernel checking with zero <code>sorry</code>/<code>admit</code> placeholders and rely strictly on Lean's three standard foundational axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+        </p>
+        <p style="margin-bottom:0;">
+          Beyond archiving the proofs, we document an empirical engineering finding for large-scale collaborative Lean 4 verification: under a strict 20-minute (1,200 s) clean-room kernel-replay budget, naive certificate composition fails even when every sub-lemma is individually valid. By profiling transitive <code>decide +kernel</code> weight, eliminating declaration collisions, and enforcing minimal-import hygiene, we closed the explicit Chebyshev upper bound <em>ψ(x) − x ≤ 0.94√x</em> on <code>[10⁶, 10¹⁰]</code> inside budget and packaged the resulting guards into three reusable Python tools.
+        </p>
+      </div>
+    </section>
+
+    <section id="flagship">
+      <h2>Flagship Verified Goldbach Theorems</h2>
+      <div class="theorem-grid">
+
+        <div class="theorem-card">
+          <div>
+            <div class="theorem-head">
+              <span class="tag">Theorem 2.1 · ChenSquareTargets</span>
+              <span class="tag tag-pts">+916 pts</span>
+            </div>
+            <div class="math-stmt">
+              There exist <em>δ ∈ (0, 1)</em> and <em>T ∈ ℕ</em> such that for all <em>X ≥ T</em>, at most <em>X<sup>1−δ</sup></em> indices <em>t ∈ [1, X]</em> fail to satisfy <em>6t² + 4 = p + q</em> with <em>p, q</em> Chen primes.
+            </div>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 118" width="100%" aria-label="ChenSquareTargets dependency diagram">
+                <defs>
+                  <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                  </marker>
+                </defs>
+                <rect x="6" y="6" width="128" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="70" y="21" font-size="10" text-anchor="middle" fill="#1e3a8a">Task763de5f8 (87L)</text>
+                <rect x="6" y="34" width="128" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="70" y="49" font-size="10" text-anchor="middle" fill="#1e3a8a">Task499aafec (27L)</text>
+                <rect x="6" y="62" width="128" height="22" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="70" y="77" font-size="10" text-anchor="middle" fill="#1e3a8a">Task29b8bb2a (26L)</text>
+                <rect x="6" y="90" width="128" height="22" rx="4" fill="#fffbeb" stroke="#fcd34d"/>
+                <text x="70" y="105" font-size="10" text-anchor="middle" fill="#92400e">Taskbce67d4a (37,178L)</text>
+
+                <rect x="168" y="40" width="102" height="38" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+                <text x="219" y="56" font-size="10" font-weight="700" text-anchor="middle" fill="#0f172a">Cut7efff205</text>
+                <text x="219" y="70" font-size="9" text-anchor="middle" fill="#475569">4-premise cut</text>
+
+                <rect x="300" y="36" width="114" height="46" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+                <text x="357" y="55" font-size="10" font-weight="700" text-anchor="middle" fill="#065f46">ChenSquareTargets</text>
+                <text x="357" y="71" font-size="9.5" text-anchor="middle" fill="#047857">+916 pts · 149s</text>
+
+                <line x1="134" y1="17" x2="166" y2="48" stroke="#64748b" stroke-width="1.2" marker-end="url(#arr1)"/>
+                <line x1="134" y1="45" x2="166" y2="55" stroke="#64748b" stroke-width="1.2" marker-end="url(#arr1)"/>
+                <line x1="134" y1="73" x2="166" y2="63" stroke="#64748b" stroke-width="1.2" marker-end="url(#arr1)"/>
+                <line x1="134" y1="101" x2="166" y2="70" stroke="#64748b" stroke-width="1.2" marker-end="url(#arr1)"/>
+                <line x1="270" y1="59" x2="298" y2="59" stroke="#059669" stroke-width="1.5" marker-end="url(#arr1)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="meta-row">
+            <span>Lean: <code>Conjectures.Goldbach.ChenSquareTargets</code></span>
+            <span>Commit: <a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/7d4ae00ed603b3530580ed94dd15b9010e2db22d"><code>7d4ae00e</code></a></span>
+            <span>Replay: <strong>149 s</strong></span>
+          </div>
+        </div>
+
+        <div class="theorem-card">
+          <div>
+            <div class="theorem-head">
+              <span class="tag">Theorem 2.2 · Taska93f61f6</span>
+              <span class="tag tag-pts">+673 pts</span>
+            </div>
+            <div class="math-stmt">
+              For every real number <em>x ∈ [10⁶, 10¹⁰]</em>, the explicit one-sided Chebyshev bound holds:
+              <em>ψ(x) − x ≤ 0.94√x</em>.
+            </div>
+            <div class="diagram-wrap">
+              <svg viewBox="0 0 420 118" width="100%" aria-label="Taska93f61f6 dependency diagram">
+                <defs>
+                  <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                  </marker>
+                </defs>
+                <rect x="6" y="14" width="196" height="36" rx="5" fill="#eff6ff" stroke="#93c5fd"/>
+                <text x="104" y="30" font-size="10" font-weight="700" text-anchor="middle" fill="#1e3a8a">Task72976370 (190 KB)</text>
+                <text x="104" y="43" font-size="9" text-anchor="middle" fill="#3b82f6">10⁶ ≤ x ≤ 10⁸ · 116 decide+kernel</text>
+
+                <rect x="6" y="68" width="196" height="38" rx="5" fill="#fffbeb" stroke="#fcd34d"/>
+                <text x="104" y="84" font-size="10" font-weight="700" text-anchor="middle" fill="#92400e">Taskf4668fac → Task62a7d6af</text>
+                <text x="104" y="97" font-size="9" text-anchor="middle" fill="#b45309">10⁸ &lt; x ≤ 10¹⁰ · 70 + 808 decide+kernel</text>
+
+                <rect x="242" y="32" width="170" height="54" rx="6" fill="#ecfdf5" stroke="#34d399"/>
+                <text x="327" y="51" font-size="10" font-weight="700" text-anchor="middle" fill="#065f46">Taska93f61f6 (10 lines)</text>
+                <text x="327" y="66" font-size="9.2" text-anchor="middle" fill="#047857">0 collisions · no Mathlib</text>
+                <text x="327" y="79" font-size="9.5" font-weight="700" text-anchor="middle" fill="#047857">+673 pts · ACCEPTED</text>
+
+                <line x1="202" y1="32" x2="240" y2="52" stroke="#059669" stroke-width="1.4" marker-end="url(#arr2)"/>
+                <line x1="202" y1="87" x2="240" y2="66" stroke="#059669" stroke-width="1.4" marker-end="url(#arr2)"/>
+              </svg>
+            </div>
+          </div>
+          <div class="meta-row">
+            <span>Lean: <code>Conjectures.Cuts.Taska93f61f6...</code></span>
+            <span>Commit: <a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/79a45b49d2cc05d553937886b5477a94cc3f3156"><code>79a45b49</code></a></span>
+            <span>Imports: <strong>2 modules only</strong></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="kernel-budget">
+      <h2>Kernel-Replay Budget Engineering (Empirical Findings)</h2>
+      <p>
+        Goldbach Research's authoritative verifier replays the full transitive dependency closure of every submitted proof inside a clean-room container with a strict <strong>20-minute (1,200 s)</strong> ceiling. Because <code>Task62a7d6af</code> (<code>[10⁹, 10¹⁰]</code>, 11,603 lines, 2.03 MB, 808 <code>decide +kernel</code> calls) already consumes ~18–19 minutes on its own, pairing it with heavy intermediate certificates causes clean-room timeouts.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Composition Strategy</th>
+              <th>Transitive Modules &amp; Size</th>
+              <th class="num"><code>decide +kernel</code></th>
+              <th class="num">Replay Time</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pure analytic assembly</strong> (<code>ChenSquareTargets</code>)</td>
+              <td><code>Cut7efff205</code> + <code>Taskbce67d4a</code> (37,178L) + 3 lemmas</td>
+              <td class="num">0</td>
+              <td class="num"><strong>149 s</strong></td>
+              <td class="status-pass">ACCEPTED (+916 pts)</td>
+            </tr>
+            <tr>
+              <td>Naive <code>[10⁸, 10⁹]</code> + <code>[10⁹, 10¹⁰]</code> (<code>Taskd0712c4c</code> / <code>Task8f8c825b</code>)</td>
+              <td>Heavy dual-sieve certificates + <code>Task62a7d6af</code></td>
+              <td class="num">&gt; 1,100</td>
+              <td class="num">&gt; 1,200 s</td>
+              <td class="status-fail">TIMEOUT (budget exceeded)</td>
+            </tr>
+            <tr>
+              <td>Single-module <code>Fast1e8</code> closure (<code>Task6aedbdd9</code>)</td>
+              <td><code>Taskf4668fac</code> (1,072L) → <code>Task62a7d6af</code> (11,603L)</td>
+              <td class="num">878</td>
+              <td class="num"><strong>1,149 s</strong></td>
+              <td class="status-pass">ACCEPTED (19m 09s)</td>
+            </tr>
+            <tr>
+              <td><strong>Minimal-import 2-module stitch</strong> (<code>Taska93f61f6</code>)</td>
+              <td><code>Task72976370</code> (190 KB) + <code>Taskf4668fac</code> (98 KB) → <code>Task62a7d6af</code></td>
+              <td class="num">994</td>
+              <td class="num">&lt; 1,200 s</td>
+              <td class="status-pass">ACCEPTED (+673 pts)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tracks">
+      <h2>Complete 7-Track Contribution Breakdown</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Research Track</th>
+              <th class="num">Proofs</th>
+              <th class="num">Cuts</th>
+              <th>Key Formalized Results</th>
+              <th>Archive</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Goldbach Conjecture</strong></td>
+              <td class="num">2</td>
+              <td class="num">3</td>
+              <td><code>ChenSquareTargets</code> (+916), explicit <em>ψ(x) − x ≤ 0.94√x</em> on <code>[10⁶, 10¹⁰]</code> (+673)</td>
+              <td><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/tree/main/proofs/goldbach"><code>proofs/goldbach/</code></a></td>
+            </tr>
+            <tr>
+              <td><strong>Log-Rank Conjecture</strong></td>
+              <td class="num">5</td>
+              <td class="num">11</td>
+              <td>Complement rank <code>rank(J − M) ≤ rank(M) + 1</code>; bounded-rank (<code>≤ 100</code>) &amp; bounded-column (<code>≤ 1000</code>) monochromatic covers</td>
+              <td><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/tree/main/proofs/log-rank"><code>proofs/log-rank/</code></a></td>
+            </tr>
+            <tr>
+              <td><strong>Twin Primes</strong></td>
+              <td class="num">4</td>
+              <td class="num">9</td>
+              <td>Four standalone <em>o(X)</em> higher prime-power contamination bounds (219–254L each) for <em>Λ(n)Λ(n+2)</em>, <em>6n±1</em>, gap-2/4</td>
+              <td><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/tree/main/proofs/twin-primes"><code>proofs/twin-primes/</code></a></td>
+            </tr>
+            <tr>
+              <td><strong>Square Packing</strong></td>
+              <td class="num">4</td>
+              <td class="num">9</td>
+              <td>Canonical 90° orientation (<em>a<sub>i</sub> ≥ |b<sub>i</sub>|</em>), quadrant reflection symmetry, and center separation <em>‖c<sub>i</sub> − c<sub>j</sub>‖² ≥ 1</em> for 17 unit squares</td>
+              <td><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/tree/main/proofs/square-packing"><code>proofs/square-packing/</code></a></td>
+            </tr>
+            <tr>
+              <td><strong>No-Three-In-Line</strong></td>
+              <td class="num">1</td>
+              <td class="num">3</td>
+              <td>Greedy collinear-triple deletion bound <em>|T| ≤ |S| + τ(T)</em> on <code>[0, n)²</code></td>
+              <td><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/tree/main/proofs/no-three-in-line"><code>proofs/no-three-in-line/</code></a></td>
+            </tr>
+            <tr>
+              <td><strong>Quadratic Primes</strong></td>
+              <td class="num">1</td>
+              <td class="num">2</td>
+              <td>Restricted von Mangoldt divisor-sum upper bound for smooth <em>n² + 1</em></td>
+              <td><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/tree/main/proofs/quadratic-primes"><code>proofs/quadratic-primes/</code></a></td>
+            </tr>
+            <tr>
+              <td><strong>Joshi ABC</strong></td>
+              <td class="num">0</td>
+              <td class="num">1</td>
+              <td>Balanced-range multiplicative <em>abc</em> formal cut reduction</td>
+              <td><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/tree/main/proofs/joshi-abc"><code>proofs/joshi-abc/</code></a></td>
+            </tr>
+            <tr style="background:#f8fafc;font-weight:700;">
+              <td>Total (All 7 Tracks)</td>
+              <td class="num">17</td>
+              <td class="num">38</td>
+              <td>55 officially verified commits merged into upstream <code>main</code></td>
+              <td><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/CONTRIBUTIONS.md"><code>CONTRIBUTIONS.md</code></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="toolkit">
+      <h2>Open-Source Pre-Submission Audit Toolkit</h2>
+      <p>
+        We distilled the verification workflow behind these 55 zero-strike submissions into three zero-dependency Python 3 scripts (plus a step-by-step <a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/PLAYBOOK.md"><code>PLAYBOOK.md</code></a>) for any Lean 4 / Goldbach Research contributor:
+      </p>
+      <ul>
+        <li><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/toolkit/guard_check.py"><code>toolkit/guard_check.py</code></a> — Detects forbidden constructs (<code>sorry</code>, <code>admit</code>, custom <code>axiom</code>, <code>native_decide</code>, <code>set_option maxHeartbeats</code>, <code>import Mathlib</code>) and flags <code>a%b</code> notation traps.</li>
+        <li><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/toolkit/overlap_audit.py"><code>toolkit/overlap_audit.py</code></a> — Audits transitive import closures for fully-qualified declaration collisions and counts <code>decide +kernel</code> calls to estimate clean-room replay risk.</li>
+        <li><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/toolkit/cut_scanner.py"><code>toolkit/cut_scanner.py</code></a> — Scans <code>research/gaps.json</code> and <code>lean/Conjectures/Cuts/</code> to surface near-closed multi-premise formal cuts with 0–1 open premises.</li>
+      </ul>
+      <pre><code># 1. Pre-submission hygiene &amp; axiom/notation guard
+python3 toolkit/guard_check.py path/to/Proof.lean
+
+# 2. Transitive collision &amp; decide +kernel replay-budget audit
+python3 toolkit/overlap_audit.py --lean-root ../goldbach-proofs/lean ModuleA.lean ModuleB.lean
+
+# 3. Surface open cuts with &lt;= 1 unproved premise
+python3 toolkit/cut_scanner.py ../goldbach-proofs --max-open 1</code></pre>
+    </section>
+
+    <section id="provenance">
+      <h2>AI Provenance, Axiom Audit &amp; Honest Attribution</h2>
+      <div class="callout">
+        <strong>Strict Academic Integrity &amp; Full Machine-Readable Provenance</strong>
+        <ul>
+          <li><strong>Zero-Overclaim Scope:</strong> The 15 cross-track proofs and 38 formal cuts are self-contained Mathlib developments. Theorems 2.1 and 2.2 compose previously verified upstream community certificates (<code>Cut7efff205</code>, <code>Taskbce67d4a</code>, <code>Task72976370</code>, <code>Task62a7d6af</code>, <code>Taskf4668fac</code>); full mathematical credit for those underlying sieve and analytic bounds belongs to their upstream authors.</li>
+          <li><strong>AI Disclosure:</strong> Developed under human-directed AI formalization workflows (Antigravity / Gemini and Codex) under <code>@wessell0</code>. Every single theorem statement and proof term is machine-checked by the Lean 4 kernel without trust in any LLM output.</li>
+          <li><strong>Audit Artifacts:</strong> See <a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/provenance/metadata.json"><code>provenance/metadata.json</code></a> and <a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/provenance/formalization.yaml"><code>provenance/formalization.yaml</code></a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="citation">
+      <div class="bib-header">
+        <h2 style="margin:0;border:none;padding:0;">Citation (BibTeX)</h2>
+        <button class="copy-btn" id="copyBibBtn" type="button">Copy BibTeX</button>
+      </div>
+      <pre id="bibtexBlock"><code>@misc{wang2026goldbach,
+  author       = {Wang, Yihan},
+  title        = {Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics: Proof Assembly, Kernel-Budget Optimization, and Formal Reductions},
+  year         = {2026},
+  month        = dec,
+  howpublished = {\url{https://github.com/WESSELL0/goldbach-lean4-contributions}},
+  note         = {School of Management, Xi'an Jiaotong University. Preprint and 55-commit Lean 4 archive verified on CGandGameEngineLearner/goldbach-proofs (main)}
+}</code></pre>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p style="margin-bottom:6px;">
+        © 2026 Yihan Wang (School of Management, Xi'an Jiaotong University) · Licensed under <a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/LICENSE">Apache-2.0</a>
+      </p>
+      <p style="margin:0;">
+        <a href="https://github.com/WESSELL0/goldbach-lean4-contributions">GitHub</a> ·
+        <a href="https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf">PDF Preprint</a> ·
+        <a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/README.zh-CN.md">简体中文导读</a> ·
+        <a href="https://www.goldbach.tech/">Goldbach Research</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('copyBibBtn');
+      var block = document.getElementById('bibtexBlock');
+      if (!btn || !block) return;
+      btn.addEventListener('click', function () {
+        var text = block.innerText;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = 'Copied!';
+            setTimeout(function () { btn.textContent = 'Copy BibTeX'; }, 1800);
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "title": "Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics: Proof Assembly, Kernel-Budget Optimization, and Formal Reductions",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-01",
+  "creators": [
+    {
+      "name": "Wang, Yihan",
+      "affiliation": "School of Management, Xi'an Jiaotong University"
+    }
+  ],
+  "description": "Preprint, machine-readable provenance, open-source Lean 4 pre-submission audit toolkit, and complete archive of 55 verified commits (17 theorem proofs and 38 formal cut decompositions) merged into CGandGameEngineLearner/goldbach-proofs (main) across all seven Goldbach Research tracks. Includes flagship verified proofs for ChenSquareTargets (+916 pts, commit 7d4ae00e) and the explicit Chebyshev psi upper bound on [10^6, 10^10] (Taska93f61f6, +673 pts, commit 79a45b49), empirical analysis of clean-room 20-minute Lean 4 kernel-replay budgets, and 15 standalone proofs across Log-Rank, Twin Primes, Square Packing, No-Three-In-Line, Quadratic Primes, and Joshi ABC.",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "Formal Verification",
+    "Goldbach Conjecture",
+    "Analytic Number Theory",
+    "Chebyshev psi function",
+    "Chen primes",
+    "Log-Rank Conjecture",
+    "Twin Primes",
+    "Square Packing",
+    "Mathlib"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/WESSELL0/goldbach-lean4-contributions",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/CGandGameEngineLearner/goldbach-proofs",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}
