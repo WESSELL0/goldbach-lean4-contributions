@@ -16,6 +16,17 @@
 
 </div>
 
+> **TL;DR** — 55 个通过官方内核核验的 Lean 4 提交（17 个完整证明 + 38 个形式化拆题），在 Goldbach Research 总榜 **#10 / 519**。仓库同时提供：论文、可复现的源码快照，以及一套**让 AI 辅助 Lean 形式化少踩坑的工具与手册**。
+>
+> **Why star / 你能直接用到：**
+> - 📘 [`PLAYBOOK.md`](PLAYBOOK.md)：AI 辅助 Lean 4 形式化实战手册（零违规检查清单、20 分钟内核预算优化）
+> - 🛠 [`toolkit/`](toolkit/)：`guard_check.py` 提交前静态检查、`cut_scanner.py`、`overlap_audit.py`
+> - 🔍 [`proofs/`](proofs/)：Chen 素数例外集、ψ(x) 显式上界、Log-Rank、孪生素数等 7 个专题的完整 Lean 源码
+> - 📄 [论文 PDF](https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf)，可直接引用（右侧 *Cite this repository*）
+>
+> ⭐ 如果对你有帮助，欢迎 Star；发现问题或想合作，欢迎提 Issue。
+
+
 ---
 
 ## Abstract
