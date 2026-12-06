@@ -2,9 +2,9 @@
 
 [← Back to README (EN)](README.md) · [← 返回中文主页](README.zh-CN.md)
 
-All **55** commits below were authored by `@wessell0`, verified by the authoritative clean-room Lean 4 CI on [Goldbach Research](https://www.goldbach.tech/), and published directly to [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) (`main`).
+All **56** commits below were authored by `@wessell0`, verified by the authoritative clean-room Lean 4 CI on [Goldbach Research](https://www.goldbach.tech/), and published directly to [`CGandGameEngineLearner/goldbach-proofs`](https://github.com/CGandGameEngineLearner/goldbach-proofs) (`main`).
 
-以下全部 **55** 笔提交均署名 `@wessell0`，经 [Goldbach Research](https://www.goldbach.tech/) 官方洁净环境 Lean 4 内核核验通过并直接合并至上游仓库 `main` 分支。
+以下全部 **56** 笔提交均署名 `@wessell0`，经 [Goldbach Research](https://www.goldbach.tech/) 官方洁净环境 Lean 4 内核核验通过并直接合并至上游仓库 `main` 分支。
 
 
 ## Goldbach Conjecture / 哥德巴赫猜想 (2 Proofs · 3 Cuts)
@@ -83,10 +83,11 @@ All **55** commits below were authored by `@wessell0`, verified by the authorita
 | **Proof** | `L-no-three-in-line-cut-3141d69cdb8abf1aab82f954` | `Conjectures.Cuts.Task3141d69cdb8abf1aab82f954` | 95 | [`Task3141d69cdb8abf1aab82f954.lean`](proofs/no-three-in-line/proofs/Task3141d69cdb8abf1aab82f954.lean) | [`bf91f3bc`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/bf91f3bc300c6187ef5f01f0bd1f111fd331c460) | 2026-11-29 06:24 |
 | Cut | `L-no-three-in-line-cut-0eaf95a5c43f9cbd1c54161a` | `Conjectures.Cuts.Cut4f6e2980036a3ba878a39252` | 33 | [`Cut4f6e2980036a3ba878a39252.lean`](proofs/no-three-in-line/cuts/Cut4f6e2980036a3ba878a39252.lean) | [`6343bff5`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/6343bff5e1cf84eac71d771a591c120a9b3a206c) | 2026-11-29 06:11 |
 
-## Quadratic Primes / 二次素数 (1 Proofs · 2 Cuts)
+## Quadratic Primes / 二次素数 (2 Proofs · 2 Cuts)
 
 | Type | Task ID | Lean Module | Lines | Archived Source | Upstream Commit | Date |
 |---|---|---|---:|---|---|---|
+| **Proof** | `L-quadratic-primes-red-a-forced-composite-large-factor` | `Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor` | 15857 | [`RedAForcedCompositeLargeFactor.lean`](proofs/quadratic-primes/proofs/RedAForcedCompositeLargeFactor.lean) | [`ff25fed9`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ff25fed9b65c0043b519e313b27b34270da892d4) | 2026-12-06 14:20 |
 | Cut | `L-quadratic-primes-lpf-first-increment` | `Conjectures.Cuts.Cut9973b443f7400e0858a337fa` | 30 | [`Cut9973b443f7400e0858a337fa.lean`](proofs/quadratic-primes/cuts/Cut9973b443f7400e0858a337fa.lean) | [`e4853b75`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e4853b758e06686c06a9ae61d6f3f39ff0f68be4) | 2026-11-29 11:59 |
 | **Proof** | `L-quadratic-primes-cut-333636d78ab4716cf027f21f` | `Conjectures.Cuts.Task333636d78ab4716cf027f21f` | 22 | [`Task333636d78ab4716cf027f21f.lean`](proofs/quadratic-primes/proofs/Task333636d78ab4716cf027f21f.lean) | [`46269c54`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/46269c545a0b16f898130f2a57d5692fb7af6fcb) | 2026-11-29 07:22 |
 | Cut | `L-quadratic-primes-lpf-baseline` | `Conjectures.Cuts.Cut3518a78d6c3ef2389da9b421` | 31 | [`Cut3518a78d6c3ef2389da9b421.lean`](proofs/quadratic-primes/cuts/Cut3518a78d6c3ef2389da9b421.lean) | [`a490a53a`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/a490a53aa5b8a960caf99ad4aad5d91844e4e567) | 2026-11-29 06:33 |

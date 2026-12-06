@@ -18,31 +18,43 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Compile LaTeX manuscript (amsart + BibTeX)
+      - name: Compile main LaTeX manuscript (amsart + BibTeX)
         uses: xu-cheng/latex-action@v3
         with:
           root_file: main.tex
           working_directory: paper
           args: -pdf -interaction=nonstopmode -halt-on-error
 
-      - name: Prepare PDF artifact
-        run: cp paper/main.pdf paper.pdf
+      - name: Compile standalone Red-A technical report (amsart + BibTeX)
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: red-a-report.tex
+          working_directory: paper
+          args: -pdf -interaction=nonstopmode -halt-on-error
 
-      - name: Upload workflow artifact
+      - name: Prepare PDF artifacts
+        run: |
+          cp paper/main.pdf paper.pdf
+          cp paper/red-a-report.pdf red-a-report.pdf
+
+      - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: goldbach-formalization-paper-pdf
-          path: paper.pdf
+          name: goldbach-formalization-paper-pdfs
+          path: |
+            paper.pdf
+            red-a-report.pdf
 
-      - name: Publish latest paper PDF release
+      - name: Publish latest paper PDFs release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: paper-latest
-          name: "Latest Preprint PDF (amsart)"
+          name: "Latest Preprint PDFs (amsart)"
           body: >-
-            Automatically compiled `amsart` PDF manuscript for
-            **Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics**.
-            See [`paper/main.tex`](https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/paper/main.tex)
-            and [`provenance/formalization.yaml`](https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/provenance/formalization.yaml).
-          files: paper.pdf
+            Automatically compiled `amsart` PDF manuscripts:
+            - `paper.pdf`: **Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics** (`paper/main.tex`, 56 commits)
+            - `red-a-report.pdf`: **Standalone Technical Report on `RedAForcedCompositeLargeFactor`** (`paper/red-a-report.tex`, 15,857 lines, +1,114 pts)
+          files: |
+            paper.pdf
+            red-a-report.pdf
           make_latest: true

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Machine-Verified Lean 4 Contributions to Collaborative Analytic Number Theory and Combinatorics — Yihan Wang</title>
-  <meta name="description" content="Preprint, 55 verified Lean 4 commits (Top 10 / 519 on Goldbach Research), kernel-replay budget engineering analysis, and open-source pre-submission audit toolkit by Yihan Wang (School of Management, Xi'an Jiaotong University).">
+  <meta name="description" content="Preprints, 56 verified Lean 4 commits (Quadratic Primes #6/66, Goldbach 1,592 pts on Goldbach Research), kernel-replay budget engineering analysis, and open-source pre-submission audit toolkit by Yihan Wang (School of Management, Xi'an Jiaotong University).">
   <style>
     :root {
       --bg: #fcfcfa;
@@ -421,19 +421,19 @@
         (<a href="https://github.com/WESSELL0">@WESSELL0</a>)
       </div>
       <div class="affiliation">
-        School of Management, Xi'an Jiaotong University · December 1, 2026
+        School of Management, Xi'an Jiaotong University · December 6, 2026
       </div>
       <div class="msc">
         <strong>MSC 2020:</strong>
-        <code>11P32</code> <code>68V20</code> <code>11N05</code> <code>11N36</code> <code>15A03</code> <code>05B40</code>
+        <code>11P32</code> <code>11N32</code> <code>68V20</code> <code>11N05</code> <code>11N36</code> <code>15A03</code> <code>05B40</code>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf">Paper (PDF)</a>
+        <a class="btn btn-primary" href="https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/paper.pdf">Main Paper (PDF)</a>
+        <a class="btn btn-primary" href="https://github.com/WESSELL0/goldbach-lean4-contributions/releases/download/paper-latest/red-a-report.pdf">Red-A Report (PDF)</a>
         <a class="btn btn-dark" href="https://github.com/WESSELL0/goldbach-lean4-contributions">GitHub Repository</a>
         <a class="btn" href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/PLAYBOOK.md">Engineering Playbook</a>
         <a class="btn" href="https://github.com/WESSELL0/goldbach-lean4-contributions/tree/main/toolkit">Audit Toolkit</a>
-        <a class="btn" href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commits/main/?author=wessell0">55 Upstream Commits</a>
-        <a class="btn" href="https://www.goldbach.tech/">Goldbach Research (#10)</a>
+        <a class="btn" href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commits/main/?author=wessell0">56 Upstream Commits</a>
       </div>
     </div>
   </header>
@@ -442,16 +442,16 @@
 
     <div class="metrics">
       <div class="metric-card">
-        <div class="metric-val blue">#10 / 519</div>
-        <div class="metric-label">All-Time Standing (Nov 30, 2026)</div>
+        <div class="metric-val blue">#6 / 66</div>
+        <div class="metric-label">Quadratic Primes Desk (1,126 pts)</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val gold">+1,592 pts</div>
-        <div class="metric-label">Official Verified Points</div>
+        <div class="metric-val gold">1,592 pts</div>
+        <div class="metric-label">Goldbach Desk (Peak #10 / 519)</div>
       </div>
       <div class="metric-card">
-        <div class="metric-val">55 Commits</div>
-        <div class="metric-label">17 Proofs + 38 Formal Cuts (7 Tracks)</div>
+        <div class="metric-val">56 Commits</div>
+        <div class="metric-label">18 Proofs + 38 Formal Cuts (7 Tracks)</div>
       </div>
       <div class="metric-card">
         <div class="metric-val green">0 sorry · 0 strikes</div>
@@ -463,17 +463,37 @@
       <h2>Abstract</h2>
       <div class="abstract-box">
         <p>
-          We present an <code>amsart</code> technical report, an exact 55-commit Lean 4 source archive, machine-readable provenance, and an open-source pre-submission audit toolkit derived from collaborative formalization work on <a href="https://www.goldbach.tech/"><strong>Goldbach Research</strong></a> (<a href="https://github.com/CGandGameEngineLearner/goldbach-proofs"><code>CGandGameEngineLearner/goldbach-proofs</code></a>, <code>main</code>). All 55 submissions—comprising <strong>17 complete theorem proofs</strong> and <strong>38 formal cut decompositions</strong> across all seven active research tracks—passed authoritative clean-room Lean 4 kernel checking with zero <code>sorry</code>/<code>admit</code> placeholders and rely strictly on Lean's three standard foundational axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
+          We present two <code>amsart</code> technical reports, an exact 56-commit Lean 4 source archive, machine-readable provenance, and an open-source pre-submission audit toolkit derived from collaborative formalization work on <a href="https://www.goldbach.tech/"><strong>Goldbach Research</strong></a> (<a href="https://github.com/CGandGameEngineLearner/goldbach-proofs"><code>CGandGameEngineLearner/goldbach-proofs</code></a>, <code>main</code>). All 56 submissions—comprising <strong>18 complete theorem proofs</strong> and <strong>38 formal cut decompositions</strong> across all seven active research tracks—passed authoritative clean-room Lean 4 kernel checking with zero <code>sorry</code>/<code>admit</code> placeholders and rely strictly on Lean's three standard foundational axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).
         </p>
         <p style="margin-bottom:0;">
-          Beyond archiving the proofs, we document an empirical engineering finding for large-scale collaborative Lean 4 verification: under a strict 20-minute (1,200 s) clean-room kernel-replay budget, naive certificate composition fails even when every sub-lemma is individually valid. By profiling transitive <code>decide +kernel</code> weight, eliminating declaration collisions, and enforcing minimal-import hygiene, we closed the explicit Chebyshev upper bound <em>ψ(x) − x ≤ 0.94√x</em> on <code>[10⁶, 10¹⁰]</code> inside budget and packaged the resulting guards into three reusable Python tools.
+          Our flagship 15,857-line Quadratic Primes proof (<code>RedAForcedCompositeLargeFactor</code>, <strong>+1,114 pts</strong>) extends the Merikoski / Deshouillers–Iwaniec–Friedlander sieve framework of upstream <code>LpfBaseline</code> uniformly across forced-composite residue classes <em>n ≡ r (mod d²)</em>. Alongside it, we document empirical kernel-replay engineering findings for large-scale Lean 4 verification and package our pre-submission guards into three reusable Python tools.
         </p>
       </div>
     </section>
 
     <section id="flagship">
-      <h2>Flagship Verified Goldbach Theorems</h2>
+      <h2>Flagship Verified Theorems</h2>
       <div class="theorem-grid">
+
+        <div class="theorem-card">
+          <div>
+            <div class="theorem-head">
+              <span class="tag">Theorem 2.1 · RedAForcedCompositeLargeFactor</span>
+              <span class="tag tag-pts">+1,114 pts</span>
+            </div>
+            <div class="math-stmt">
+              There exists <em>X₀ ≥ 3</em> such that for all <em>X ≥ X₀</em> and uniformly for <em>1 ≤ d ≤ log(2 + X)</em>, <em>r &lt; d²</em>, <em>d² ∣ r² + 1</em>, there exist odd <em>n ∈ (X, 2X]</em> with <em>n ≡ r (mod d²)</em> and prime <em>p ∣ n² + 1</em> satisfying <em>n¹³²³ &lt; p¹⁰⁰⁰</em>.
+            </div>
+            <p style="font-size:0.9rem;color:#475569;margin:8px 0 0;">
+              Built on upstream <code>Conjectures.QuadraticPrimes.LpfBaseline</code> (Merikoski / DIF sieve &amp; automorphic spectral large sieve) via 6 modular layers: residue-class roots mod <em>2d²</em>, uniform Chebyshev lower bound, <code>AbsCountFamily</code> sieve lift, uniform Type I/II dispersion, and Skolem diagonalization.
+            </p>
+          </div>
+          <div class="meta-row">
+            <span>Lean: <code>Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor</code> (15,857L)</span>
+            <span>Commit: <a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/ff25fed9b65c0043b519e313b27b34270da892d4"><code>ff25fed9</code></a></span>
+            <span>Queue: <strong>Standard (~8 min)</strong></span>
+          </div>
+        </div>
 
         <div class="theorem-card">
           <div>
@@ -669,9 +689,9 @@
             </tr>
             <tr>
               <td><strong>Quadratic Primes</strong></td>
-              <td class="num">1</td>
               <td class="num">2</td>
-              <td>Restricted von Mangoldt divisor-sum upper bound for smooth <em>n² + 1</em></td>
+              <td class="num">2</td>
+              <td>Uniform residue-class large prime factor <code>RedAForcedCompositeLargeFactor</code> (+1,114 pts, 15,857L); restricted von Mangoldt divisor-sum bound</td>
               <td><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/tree/main/proofs/quadratic-primes"><code>proofs/quadratic-primes/</code></a></td>
             </tr>
             <tr>
@@ -683,9 +703,9 @@
             </tr>
             <tr style="background:#f8fafc;font-weight:700;">
               <td>Total (All 7 Tracks)</td>
-              <td class="num">17</td>
+              <td class="num">18</td>
               <td class="num">38</td>
-              <td>55 officially verified commits merged into upstream <code>main</code></td>
+              <td>56 officially verified commits merged into upstream <code>main</code></td>
               <td><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/CONTRIBUTIONS.md"><code>CONTRIBUTIONS.md</code></a></td>
             </tr>
           </tbody>
@@ -696,7 +716,7 @@
     <section id="toolkit">
       <h2>Open-Source Pre-Submission Audit Toolkit</h2>
       <p>
-        We distilled the verification workflow behind these 55 zero-strike submissions into three zero-dependency Python 3 scripts (plus a step-by-step <a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/PLAYBOOK.md"><code>PLAYBOOK.md</code></a>) for any Lean 4 / Goldbach Research contributor:
+        We distilled the verification workflow behind these 56 zero-strike submissions into three zero-dependency Python 3 scripts (plus a step-by-step <a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/PLAYBOOK.md"><code>PLAYBOOK.md</code></a>) for any Lean 4 / Goldbach Research contributor:
       </p>
       <ul>
         <li><a href="https://github.com/WESSELL0/goldbach-lean4-contributions/blob/main/toolkit/guard_check.py"><code>toolkit/guard_check.py</code></a> — Detects forbidden constructs (<code>sorry</code>, <code>admit</code>, custom <code>axiom</code>, <code>native_decide</code>, <code>set_option maxHeartbeats</code>, <code>import Mathlib</code>) and flags <code>a%b</code> notation traps.</li>

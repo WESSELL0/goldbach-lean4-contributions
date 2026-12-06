@@ -37,17 +37,17 @@
 \email{120013467+wessell0@users.noreply.github.com}
 \urladdr{https://github.com/WESSELL0/goldbach-lean4-contributions}
 
-\date{December 1, 2026}
+\date{December 6, 2026}
 
-\subjclass[2020]{Primary 11P32, 68V20; Secondary 11N05, 11N36, 15A03, 05B40}
-\keywords{Lean 4, formal verification, Goldbach conjecture, Chen primes, explicit Chebyshev bounds, log-rank conjecture, twin primes, square packing, AI-assisted mathematics}
+\subjclass[2020]{Primary 11P32, 11N32, 68V20; Secondary 11N05, 11N36, 15A03, 05B40}
+\keywords{Lean 4, formal verification, Goldbach conjecture, quadratic primes, Merikoski sieve, Chen primes, explicit Chebyshev bounds, log-rank conjecture, twin primes, square packing, AI-assisted mathematics}
 
 \begin{document}
 
 \begin{abstract}
-We report a corpus of 55 machine-verified Lean~4 contributions---comprising 17 complete theorem proofs and 38 formal cut decompositions---accepted into the \texttt{main} branch of the collaborative open-problem repository \texttt{CGandGameEngineLearner/goldbach-proofs} (Goldbach Research) across all seven active mathematical tracks. All submissions passed authoritative clean-room Lean~4 kernel verification with zero \texttt{sorry} placeholders and rely exclusively on the standard Lean foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+We report a corpus of 56 machine-verified Lean~4 contributions---comprising 18 complete theorem proofs and 38 formal cut decompositions---accepted into the \texttt{main} branch of the collaborative open-problem repository \texttt{CGandGameEngineLearner/goldbach-proofs} (Goldbach Research) across all seven active mathematical tracks. All submissions passed authoritative clean-room Lean~4 kernel verification with zero \texttt{sorry} placeholders and rely exclusively on the standard Lean foundational axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 
-On the Goldbach track, we highlight two flagship verified results: (i) the root theorem \lean{Conjectures.Goldbach.ChenSquareTargets} establishing a power-saving exceptional set for two-Chen-prime representations of sparse square targets $6t^2 + 4$, assembled in clean-room verification in 149 seconds; and (ii) the explicit one-sided Chebyshev bound $\psi(x) - x \le 0.94\sqrt{x}$ across the entire sieve range $10^6 \le x \le 10^{10}$ (\lean{Conjectures.Cuts.Taska93f61f6c3eb4d1d76468480}), achieved through minimal-import, zero-overlap certificate composition engineered to stay within the verifier's 20-minute kernel replay limit. Beyond Goldbach, we present 15 standalone verified proofs spanning higher prime-power contamination in twin-prime correlations, bounded-rank and complement-rank bounds for the log-rank conjecture, symmetry and distance normalizations for 17-square packing, greedy collinearity deletion for the no-three-in-line problem, and restricted divisor-sum bounds for quadratic primes $n^2+1$, together with 38 formal reductions. We conclude with a transparent statement-to-Lean anchor map, axiom audit, and AI provenance disclosure distinguishing self-contained proofs from assembled community modules.
+We highlight three flagship verified results: (i) on the Quadratic Primes track, the 15{,}857-line uniform residue-class theorem \lean{Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor} ($+1{,}114$ points, placing~\#6/66 on the Quadratic Primes all-time desk), proving that for all sufficiently large $X$ and uniformly over $1 \le d \le \log(2+X)$ and $r < d^2$ with $d^2 \mid r^2+1$, there exist an odd $n \in (X, 2X]$ with $n \equiv r \pmod{d^2}$ and a prime $p \mid n^2+1$ satisfying $n^{1323} < p^{1000}$, built by extending the Merikoski / Deshouillers--Iwaniec--Friedlander sieve and automorphic spectral-large-sieve framework of \lean{Conjectures.QuadraticPrimes.LpfBaseline} uniformly across residue classes; (ii) on the Goldbach track, the root theorem \lean{Conjectures.Goldbach.ChenSquareTargets} ($+916$ points) establishing a power-saving exceptional set for two-Chen-prime representations of sparse square targets $6t^2 + 4$; and (iii) the explicit one-sided Chebyshev bound $\psi(x) - x \le 0.94\sqrt{x}$ across $10^6 \le x \le 10^{10}$ (\lean{Conjectures.Cuts.Taska93f61f6c3eb4d1d76468480}, $+673$ points), engineered within the verifier's 20-minute kernel replay limit. Beyond these three flagship theorems, we present 15 standalone verified proofs spanning twin primes, the log-rank conjecture, 17-square packing, no-three-in-line, and quadratic primes, together with 38 formal reductions, an axiom audit, and transparent AI provenance and upstream attribution.
 \end{abstract}
 
 \maketitle
@@ -56,31 +56,88 @@ On the Goldbach track, we highlight two flagship verified results: (i) the root 
 
 Collaborative formalization platforms such as \emph{Goldbach Research}~\cite{goldbach-research} organize major open conjectures in analytic number theory and combinatorics into directed acyclic graphs of machine-checkable Lean~4 statements. Each open node is associated with a frozen Lean~4 type signature; contributors may either prove a node directly (optionally importing previously verified upstream modules) or submit a verified \emph{cut} decomposing a parent statement into logically sufficient child premises. Every accepted contribution is recompiled and kernel-checked from scratch in a clean-room CI environment before being committed directly to \texttt{main} in \texttt{CGandGameEngineLearner/goldbach-proofs}.
 
-This technical report documents all 55 verified commits authored under the GitHub identity \texttt{@wessell0} as of November 30, 2026, attaining rank~\#10 out of 519 contributors ($+1{,}592$ verified points) on the platform's all-time leaderboard. Every archived \texttt{.lean} file in the companion repository~\cite{wessell0-archive} is an exact snapshot extracted from a publicly merged upstream commit on \texttt{main}.
+This technical report documents all 56 verified commits authored under the GitHub identity \texttt{@wessell0} as of December 6, 2026, attaining rank~\#6 out of 66 contributors ($1{,}126$ verified points) on the Quadratic Primes all-time desk and $1{,}592$ verified points on the Goldbach all-time desk (rank~\#60/697 as of December 6, 2026; peak rank~\#10/519 on November 30, 2026; Goldbach Research maintains separate leaderboards per research desk). Every archived \texttt{.lean} file in the companion repository~\cite{wessell0-archive} is an exact snapshot extracted from a publicly merged upstream commit on \texttt{main}.
 
 \begin{table}[ht]
 \centering
-\caption{Distribution of the 55 verified upstream commits across all seven Goldbach Research tracks.}
+\caption{Distribution of the 56 verified upstream commits across all seven Goldbach Research tracks.}
 \label{tab:tracks}
 \begin{tabular}{@{}lrrrl@{}}
 \toprule
 \textbf{Research Track} & \textbf{Proofs} & \textbf{Cuts} & \textbf{Total} & \textbf{Primary Mathematical Theme} \\
 \midrule
 Goldbach Conjecture & 2 & 3 & 5 & Sparse Chen squares; explicit $\psi(x)$ upper bound \\
+Quadratic Primes & 2 & 2 & 4 & Uniform residue-class large prime factor of $n^2+1$ \\
 Log-Rank Conjecture & 5 & 11 & 16 & Boolean complement rank; bounded-rank covers \\
 Twin Primes & 4 & 9 & 13 & Prime-power contamination in $\Lambda(n)\Lambda(n+2)$ \\
 Square Packing & 4 & 9 & 13 & 17-square orientation, symmetry, center separation \\
 No-Three-In-Line & 1 & 3 & 4 & Lexicographic triple deletion on $[0,n)^2$ \\
-Quadratic Primes & 1 & 2 & 3 & Smooth-factor divisor sums for $n^2 + 1$ \\
 Joshi ABC & 0 & 1 & 1 & Balanced-range multiplicative $abc$ reduction \\
 \midrule
-\textbf{Total} & \textbf{17} & \textbf{38} & \textbf{55} & \textbf{All 7 active tracks covered} \\
+\textbf{Total} & \textbf{18} & \textbf{38} & \textbf{56} & \textbf{All 7 active tracks covered} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Organization.}
-Section~\ref{sec:goldbach} presents the two flagship Goldbach theorems with exact mathematical statements and dependency architectures. Section~\ref{sec:kernel} details the kernel-replay engineering required to combine heavy sieve certificates under strict 20-minute clean-room verification limits. Section~\ref{sec:crosstrack} surveys the 15 standalone verified proofs and 38 formal cuts across the remaining six tracks. Section~\ref{sec:provenance} provides a full axiom audit, provenance disclosure, and upstream attribution, followed by the complete statement-to-Lean anchor table in Appendix~\ref{app:anchors}.
+Section~\ref{sec:quadratic} presents our flagship Quadratic Primes theorem (\lean{RedAForcedCompositeLargeFactor}, 15{,}857 lines) and its residue-class extension of the Merikoski sieve. Section~\ref{sec:goldbach} presents the two flagship Goldbach theorems with exact mathematical statements and dependency architectures. Section~\ref{sec:kernel} details the kernel-replay engineering required to verify heavy sieve modules under strict clean-room limits (including Fast-Track 30-second KProof replay versus Standard-queue verification). Section~\ref{sec:crosstrack} surveys the remaining 15 standalone verified proofs and 38 formal cuts. Section~\ref{sec:provenance} provides a full axiom audit, provenance disclosure, and upstream attribution, followed by the complete statement-to-Lean anchor table in Appendix~\ref{app:anchors}.
+
+\section{Uniform Large Prime Factors of $n^2+1$ in Forced Composite Residue Classes}\label{sec:quadratic}
+
+A central problem in analytic number theory is proving lower bounds on the largest prime factor $P^+(n^2+1)$ of quadratic values $n^2+1$, culminating in Merikoski's exponent $P^+(n^2+1) > n^{1.279}$ (and refined numerical switching exponents exceeding $1.323$ in collaborative formalization)~\cite{merikoski2022,deshouillers1982}. For the \emph{forced-composite} reduction step on Goldbach Research's Quadratic Primes desk, one requires a \emph{uniform} version restricted to odd integers $n \equiv r \pmod{d^2}$ where $d^2 \mid r^2+1$ and $d$ grows up to $\log(2+X)$.
+
+\begin{theorem}[Uniform residue-class large prime factor of $n^2+1$; \lean{Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor}, \commit{ff25fed9b65c0043b519e313b27b34270da892d4}{ff25fed9}]\label{thm:red-a}
+There exists $X_0 \ge 3$ such that for every integer $X \ge X_0$ and all integers $d, r \in \N$ satisfying $1 \le d$, $d \le \log(2 + X)$, $r < d^2$, and $d^2 \mid r^2 + 1$, there exist integers $n, p \in \N$ such that
+\[
+  X < n \le 2X, \quad \operatorname{Odd}(n), \quad n \equiv r \pmod{d^2}, \quad p \text{ prime}, \quad p \mid n^2 + 1, \quad \text{and} \quad n^{1323} < p^{1000}.
+\]
+\end{theorem}
+
+\paragraph{Proof Architecture.}
+Building directly on the Merikoski / Deshouillers--Iwaniec--Friedlander sieve and automorphic spectral-large-sieve framework formalized in \lean{Conjectures.QuadraticPrimes.LpfBaseline} (including its verified recursive switching certificate \lean{recursive\_grid\_sum\_unscaled}), our 15{,}857-line Lean~4 proof is organized into six modular layers (see Figure~\ref{fig:red-a-dag}; a dedicated standalone technical report is provided in \texttt{paper/red-a-report.tex}):
+\begin{enumerate}[leftmargin=2em]
+  \item \emph{Residue-class root geometry (\lean{Part1\_ClassRoots}):} Because $d^2 \mid r^2 + 1$ forces $d$ to be odd, the parity constraint $\operatorname{Odd}(n)$ and $n \equiv r \pmod{d^2}$ combine via CRT into a single congruence $n \equiv r_0 \pmod{q_0}$ with modulus $q_0 = 2d^2 \le 2(\log(2+X))^2$. We define the branch-root set \lean{branchRoots}, the smoothed residue-class count \lean{classSmoothedCount}, and the hybrid count \lean{hybridClassCount} whose discrepancy \lean{hybridClassError} vanishes when $\gcd(k, q_0) > 1$.
+  \item \emph{Uniform class-restricted Chebyshev lower bound (\lean{Part2\_ClassChebyshev}):} Extending the weighted Chebyshev identity to $W(n) = q_0 \cdot \mathbf{1}_{n \equiv r_0 \pmod{q_0}} \operatorname{Re}(w(n/X))$, we prove \lean{class\_primeMass\_lower\_of\_strip\_upper}: whenever the short prime strip $(X/(\log X)^4, X]$ has mass at most $10^{-6} M$, total prime mass satisfies $\operatorname{primeMass}(X, W, \top) \ge (1 - 10^{-5}) M$.
+  \item \emph{Abstract count-family sieve and unified short strip (\lean{Part3\_ClassSieve}):} We lift all 70 \lean{smoothedCount}-dependent sieve wrappers in \lean{LpfSieveCore} to an abstract interface \lean{AbsCountFamily} and establish \lean{abs\_short\_prime\_strip\_upper} covering $(X/(\log X)^4, 8X]$ in $O(\log\log X)$ $r$-adic windows, simultaneously bounding both the Chebyshev strip and the initial strip above $X$.
+  \item \emph{Uniform Type~I automorphic dispersion (\lean{Part4\_ClassTypeI}):} Applying M{\"o}bius inversion over divisors $g \mid d_0$ to enforce $\gcd(k, q_0) = 1$, we interface each fixed divisor $g$ with the $\Gamma_0(q_0 g d)$ automorphic spectral large sieve from \lean{LpfBaseline}, absorbing the polylogarithmic factor $q_0 \tau(d_0) \le 2(\log(2+X))^3$ into the power saving to obtain uniform Type~I error $\le X^{1 - \nu/16}$.
+  \item \emph{Uniform Type~II bilinear dispersion (\lean{Part5\_ClassTypeII}):} Filtering $(S, T)$ to integers coprime to $q_0$, we pass the functorially restricted residue-class progression into \lean{typeII\_squarefree\_crt\_completion} and apply Cauchy--Schwarz. The left first moment matches \lean{typeii\_actual\_first\_moment\_power} at $(M, N)$, while the right second moment is majorized by \lean{typeIIPhysicalSecondMoment} at the shifted scale $(q_0 M, N)$, where scaling $M \mapsto q_0 M$ only shrinks \lean{typeIIOffProfile}.
+  \item \emph{Skolem diagonalization and final contradiction (\lean{Part6\_FinalTheorem}):} A classical Skolem diagonalization upgrades the per-family asymptotic sieve bound to a bound uniform over all valid pairs $(d, r)$. Combining $(1 - 10^{-5})M \le \operatorname{primeMass}(X, W, \top)$ with $\operatorname{primeMass}(X, W, p \le X^{1.32301}) \le (1 - 5\times 10^{-5})M$ yields strictly positive mass on primes $p > X^{1.32301}$, whence $n^{1323} < p^{1000}$.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 9mm,
+  base/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, fill=orange!10},
+  mod/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=4pt, fill=blue!4},
+  root/.style={draw, thick, rounded corners=2pt, align=center, font=\scriptsize\bfseries, inner sep=5pt, fill=green!10},
+  arr/.style={-{Stealth[length=2mm]}, semithick}
+]
+  \node[base] (base) {\lean{LpfBaseline}\\Merikoski / DIF sieve + \lean{recursive\_grid\_sum\_unscaled}};
+  \node[mod, below=6mm of base] (p1) {\lean{Part1}: Class roots mod $2d^2$};
+  \node[mod, below left=7mm and 22mm of p1] (p2) {\lean{Part2}: Uniform\\Chebyshev lower};
+  \node[mod, below left=7mm and -2mm of p1] (p3) {\lean{Part3}: \lean{AbsCountFamily}\\sieve + short strip};
+  \node[mod, below right=7mm and -2mm of p1] (p4) {\lean{Part4}: Uniform Type~I\\(M{\"o}bius + $\Gamma_0$)};
+  \node[mod, below right=7mm and 22mm of p1] (p5) {\lean{Part5}: Uniform Type~II\\(CRT + Cauchy--Schwarz)};
+  \node[root, below=24mm of p1] (p6) {\lean{Part6}: Skolem diagonalization $\Rightarrow$ \lean{RedAForcedCompositeLargeFactor} ($+1{,}114$ pts, 15{,}857L)};
+
+  \draw[arr] (base) -- (p1);
+  \draw[arr] (p1) -- (p2);
+  \draw[arr] (p1) -- (p3);
+  \draw[arr] (p1) -- (p4);
+  \draw[arr] (p1) -- (p5);
+  \draw[arr] (p2) -- (p6);
+  \draw[arr] (p3) -- (p6);
+  \draw[arr] (p4) -- (p6);
+  \draw[arr] (p5) -- (p6);
+\end{tikzpicture}
+\caption{Six-layer modular architecture of Theorem~\ref{thm:red-a} (\lean{Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor}) built on upstream \lean{Conjectures.QuadraticPrimes.LpfBaseline}.}
+\label{fig:red-a-dag}
+\end{figure}
+
+\begin{remark}[Upstream Attribution and Clean-Room Verification]
+Theorem~\ref{thm:red-a} explicitly builds upon the Merikoski / Deshouillers--Iwaniec--Friedlander sieve and automorphic spectral-large-sieve infrastructure in \lean{Conjectures.QuadraticPrimes.LpfBaseline}, whose mathematical and formalization credit belongs to its upstream authors in \texttt{CGandGameEngineLearner/goldbach-proofs}. Because \lean{LpfBaseline} is a multi-module library containing the \lean{decide +kernel} switching certificate, Fast-Track KProof replay exceeded the 30-second Fast-Track limit; submitting via the official Standard queue (\texttt{--no-kproof}) completed clean-room compilation and full kernel verification in $\approx 8$~minutes with zero strikes and standard axioms only.
+\end{remark}
 
 \section{Flagship Goldbach Results}\label{sec:goldbach}
 
@@ -263,7 +320,7 @@ Every commit archived in this repository was verified by Goldbach Research's aut
 In accordance with emerging transparency norms for AI-assisted formal mathematics~\cite{goldbach-research}, we explicitly disclose that these Lean~4 proofs, cut decompositions, and dependency audits were developed through human-directed AI agent workflows (primarily Antigravity / Gemini and Codex agent sessions) under the GitHub identity \texttt{@wessell0}. Importantly:
 \begin{itemize}[leftmargin=1.5em]
   \item The 15 standalone proofs in Section~\ref{sec:crosstrack} and all 38 formal cut decompositions are self-contained Lean~4 developments built directly on Mathlib.
-  \item The two flagship Goldbach results (Theorems~\ref{thm:chen-square} and~\ref{thm:psi-upper}) build upon previously verified upstream community certificates (including \lean{Cut7efff205}, \lean{Taskbce67d4a}, \lean{Task72976370}, \lean{Task62a7d6af}, and \lean{Taskf4668fac}); full credit for those imported analytic and sieve certificates belongs to their respective upstream contributors in \texttt{CGandGameEngineLearner/goldbach-proofs}.
+  \item The two flagship Goldbach results (Theorems~\ref{thm:chen-square} and~\ref{thm:psi-upper}) build upon previously verified upstream community certificates (including \lean{Cut7efff205}, \lean{Taskbce67d4a}, \lean{Task72976370}, \lean{Task62a7d6af}, and \lean{Taskf4668fac}), and the Quadratic Primes flagship result (Theorem~\ref{thm:red-a}) builds upon the Merikoski / Deshouillers--Iwaniec--Friedlander sieve and automorphic spectral-large-sieve library \lean{Conjectures.QuadraticPrimes.LpfBaseline}; full credit for all imported upstream modules belongs to their respective contributors in \texttt{CGandGameEngineLearner/goldbach-proofs}.
 \end{itemize}
 Machine-readable metadata and theorem-to-commit mappings are provided in \texttt{provenance/metadata.json} and \texttt{provenance/formalization.yaml}.
 
@@ -271,17 +328,18 @@ Machine-readable metadata and theorem-to-commit mappings are provided in \texttt
 
 \section{Statement-to-Lean Anchor Table}\label{app:anchors}
 
-Table~\ref{tab:anchors} anchors all 17 verified proofs in the corpus to their exact Lean~4 module names, line counts, and immutable upstream commit hashes on \texttt{CGandGameEngineLearner/goldbach-proofs} (\texttt{main}). The complete 55-commit index (including all 38 formal cuts) is maintained in \texttt{CONTRIBUTIONS.md} and \texttt{provenance/formalization.yaml}.
+Table~\ref{tab:anchors} anchors all 18 verified proofs in the corpus to their exact Lean~4 module names, line counts, and immutable upstream commit hashes on \texttt{CGandGameEngineLearner/goldbach-proofs} (\texttt{main}). The complete 56-commit index (including all 38 formal cuts) is maintained in \texttt{CONTRIBUTIONS.md} and \texttt{provenance/formalization.yaml}.
 
 \begin{table}[ht]
 \centering
 \scriptsize
-\caption{Exact statement-to-Lean anchor map for all 17 verified proofs authored by \texttt{@wessell0}.}
+\caption{Exact statement-to-Lean anchor map for all 18 verified proofs authored by \texttt{@wessell0}.}
 \label{tab:anchors}
 \begin{tabular}{@{}llrl@{}}
 \toprule
 \textbf{Track} & \textbf{Lean 4 Declaration} & \textbf{Lines} & \textbf{Commit} \\
 \midrule
+Quadratic Primes & \lean{Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor} & 15{,}857 & \commit{ff25fed9b65c0043b519e313b27b34270da892d4}{ff25fed9} \\
 Goldbach & \lean{Conjectures.Goldbach.ChenSquareTargets} & 17 & \commit{7d4ae00ed603b3530580ed94dd15b9010e2db22d}{7d4ae00e} \\
 Goldbach & \lean{Conjectures.Cuts.Taska93f61f6c3eb4d1d76468480} & 10 & \commit{79a45b49d2cc05d553937886b5477a94cc3f3156}{79a45b49} \\
 Log-Rank & \lean{Conjectures.Cuts.Task75529b7975e1b7f69dd6bf06} & 139 & \commit{cf2a8c0e5e67b2a2a7f4a93ab6f6dc3aa67d2a40}{cf2a8c0e} \\

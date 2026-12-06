@@ -3,6 +3,15 @@ upstream_repo: CGandGameEngineLearner/goldbach-proofs
 branch: main
 paper: paper/main.tex
 entries:
+  - task_id: L-quadratic-primes-red-a-forced-composite-large-factor
+    track: quadratic-primes
+    kind: proof
+    lean_module: Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor
+    upstream_commit: ff25fed9b65c0043b519e313b27b34270da892d4
+    upstream_file: lean/Conjectures/QuadraticPrimes/RedAForcedCompositeLargeFactor.lean
+    archive_file: proofs/quadratic-primes/proofs/RedAForcedCompositeLargeFactor.lean
+    lines: 15857
+    merged_at: "2026-12-06 14:20:59 +0800"
   - task_id: L-goldbach-cut-a93f61f6c3eb4d1d76468480
     track: goldbach
     kind: proof

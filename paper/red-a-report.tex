@@ -1,0 +1,116 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\commit}[2]{\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/#1}{\texttt{\small #2}}}
+
+\title[Uniform Large Prime Factors of $n^2+1$ in Forced-Composite Classes]{%
+  A Machine-Verified Lean~4 Proof of Uniform Large Prime Factors\\
+  of $n^2+1$ in Forced-Composite Residue Classes}
+
+\author{Yihan Wang}
+\address{School of Management, Xi'an Jiaotong University, Xi'an, Shaanxi, China}
+\email{120013467+wessell0@users.noreply.github.com}
+\urladdr{https://github.com/WESSELL0/goldbach-lean4-contributions}
+
+\date{December 6, 2026}
+
+\subjclass[2020]{Primary 11N32, 11N36, 68V20; Secondary 11F72, 11N05}
+\keywords{Lean 4, formal verification, quadratic primes, Merikoski sieve, Deshouillers--Iwaniec spectral large sieve, residue classes, AI-assisted mathematics}
+
+\begin{document}
+
+\begin{abstract}
+We present a standalone technical report on the machine-verified Lean~4 proof of \lean{Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor}, accepted into \texttt{CGandGameEngineLearner/goldbach-proofs} (\texttt{main}, commit \commit{ff25fed9b65c0043b519e313b27b34270da892d4}{ff25fed9}, $+1{,}114$ points, 15{,}857 lines, 895.8~KiB). Building on the Merikoski / Deshouillers--Iwaniec--Friedlander sieve and automorphic spectral-large-sieve framework formalized in \lean{Conjectures.QuadraticPrimes.LpfBaseline}, we prove that for all sufficiently large $X$, and uniformly for all $1 \le d \le \log(2+X)$ and $r < d^2$ with $d^2 \mid r^2+1$, there exist an odd integer $n \in (X, 2X]$ with $n \equiv r \pmod{d^2}$ and a prime $p \mid n^2+1$ satisfying $n^{1323} < p^{1000}$. The proof passes clean-room Lean~4.36.0 kernel verification with zero \texttt{sorry} placeholders and depends exclusively on Lean's standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+\end{abstract}
+
+\maketitle
+
+\section{Main Theorem and Context}
+
+Lower bounds on the largest prime factor $P^+(n^2+1)$ of irreducible quadratic values occupy a central position in sieve theory and automorphic forms, progressing from Chebyshev and Hooley through Deshouillers--Iwaniec~\cite{deshouillers1982} to Merikoski's $P^+(n^2+1) > n^{1.279}$~\cite{merikoski2022} and subsequent formalizations exceeding exponent $1.323$ on Goldbach Research~\cite{goldbach-research}. To support forced-composite reductions on the Quadratic Primes desk, one needs a uniform version restricting $n$ to odd integers in a prescribed congruence class $n \equiv r \pmod{d^2}$ with $d^2 \mid r^2 + 1$ and $d \le \log(2 + X)$.
+
+\begin{theorem}[\lean{Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor}, \commit{ff25fed9b65c0043b519e313b27b34270da892d4}{ff25fed9}]\label{thm:main}
+There exists $X_0 \in \N$ with $X_0 \ge 3$ such that for all $X \ge X_0$ and all $d, r \in \N$ satisfying $1 \le d$, $d \le \log(2+X)$, $r < d^2$, and $d^2 \mid r^2 + 1$, there exist $n, p \in \N$ such that
+\[
+  X < n \le 2X, \qquad \operatorname{Odd}(n), \qquad n \bmod d^2 = r, \qquad p\text{ prime}, \qquad p \mid n^2+1, \qquad n^{1323} < p^{1000}.
+\]
+\end{theorem}
+
+\section{Six-Module Proof Architecture}
+
+The submitted single-file Lean~4 proof (\texttt{RedAForcedCompositeLargeFactor.lean}, 15{,}857~lines) was developed modularly across six components and assembled without duplicating any heavy upstream \lean{decide +kernel} tables, importing only \lean{Mathlib} and \lean{Conjectures.QuadraticPrimes.LpfBaseline}.
+
+\begin{table}[ht]
+\centering
+\caption{Modular decomposition of \lean{RedAForcedCompositeLargeFactor.lean}.}
+\label{tab:modules}
+\begin{tabular}{@{}llr@{}}
+\toprule
+\textbf{Module} & \textbf{Mathematical Role} & \textbf{Lines} \\
+\midrule
+\lean{Part1\_ClassRoots} & CRT lift to $q_0 = 2d^2$, \lean{branchRoots}, \lean{hybridClassError} & 654 \\
+\lean{Part2\_ClassChebyshev} & Uniform class-restricted Chebyshev lower bound $(1 - 10^{-5})M$ & 2{,}017 \\
+\lean{Part3\_ClassSieve} & \lean{AbsCountFamily} lift (70 wrappers) + unified $(x/\log^4 x, 8x]$ strip & 4{,}822 \\
+\lean{Part4\_ClassTypeI} & Uniform Type~I bound via M{\"o}bius inversion over $g \mid d_0$ & 1{,}681 \\
+\lean{Part5\_ClassTypeII} & Functorial CRT class restriction + shifted Cauchy--Schwarz bound & 6{,}236 \\
+\lean{Part6\_FinalTheorem} & Skolem diagonalization + contradiction yielding $n^{1323} < p^{1000}$ & 422 \\
+\midrule
+\textbf{Assembled File} & \lean{Conjectures.QuadraticPrimes.RedAForcedCompositeLargeFactor} & \textbf{15{,}857} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Residue-Class Root Geometry (\lean{Part1\_ClassRoots})}
+Since $d^2 \mid r^2 + 1$ implies $2 \nmid d$, the parity condition $\operatorname{Odd}(n)$ and congruence $n \equiv r \pmod{d^2}$ merge uniquely into $n \equiv r_0 \pmod{q_0}$ where $q_0 = 2d^2 \le 2(\log(2+X))^2$ and $r_0 \in \{r, r+d^2\}$ is the unique odd lift. We define the branch-root set \lean{branchRoots} modulo $q_0 k$, the smoothed count \lean{classSmoothedCount}, and the hybrid count \lean{hybridClassCount}, whose error \lean{hybridClassError} vanishes whenever $\gcd(k, q_0) > 1$.
+
+\subsection{Uniform Class-Restricted Chebyshev Lower Bound (\lean{Part2\_ClassChebyshev})}
+For the class-restricted smooth weight $W(n) = q_0 \cdot \mathbf{1}_{n \equiv r_0 \pmod{q_0}} \operatorname{Re}(w(n/X))$ (with \lean{fixedIntegral} $\in [1/2, 1]$), we prove \lean{class\_primeMass\_lower\_of\_strip\_upper}: uniformly for all valid $(d, r)$, if the prime strip $(X/(\log X)^4, X]$ contributes at most $10^{-6} M$ (where $M = \text{fixedIntegral} \cdot X \log X$), then the total prime mass satisfies
+\[
+  \operatorname{primeMass}(X, W, \top) \;\ge\; (1 - 10^{-5}) M.
+\]
+
+\subsection{Abstract Sieve Lifting and Unified Short Strip (\lean{Part3\_ClassSieve})}
+Rather than duplicating the sieve machinery for parameterized weights, we introduce a minimal interface \lean{AbsCountFamily} (\lean{val}, \lean{mass}, \lean{nonneg}, \lean{vanish}) and lift all 70 \lean{smoothedCount}-dependent wrappers from \lean{LpfSieveCore}. A key simplification is \lean{abs\_short\_prime\_strip\_upper}, which covers $(X/(\log X)^4, 8X]$ by $O(\log\log X)$ $r$-adic windows down to $P \ge X/(\log X)^5$, bounding both the Chebyshev strip and the initial strip above $X$ in a single lemma.
+
+\subsection{Uniform Type~I and Type~II Dispersion (\lean{Part4} \& \lean{Part5})}
+For Type~I (\lean{class\_uniform\_typeI\_power}), M{\"o}bius inversion over $g \mid d_0$ enforces $\gcd(k, q_0) = 1$, allowing each fixed divisor $g$ to invoke the $\Gamma_0(q_0 g d)$ automorphic spectral large sieve from \lean{LpfBaseline}; the factor $q_0 \tau(d_0) \le 2(\log(2+X))^3$ is absorbed into $X^{\nu/32}$ to deliver uniform error $\le X^{1-\nu/16}$.
+
+For Type~II (\lean{class\_uniform\_typeII\_power}), restricting $(S, T)$ to integers coprime to $q_0$ lets us feed the residue-class indicator progression directly into the public \lean{typeII\_squarefree\_crt\_completion} via \lean{ZMod.castHom}. Applying Cauchy--Schwarz matches the left moment to \lean{typeii\_actual\_first\_moment\_power} at $(M, N)$ and majorizes the right moment by \lean{typeIIPhysicalSecondMoment} at $(q_0 M, N)$, where rescaling $M \mapsto q_0 M$ only decreases \lean{typeIIOffProfile}.
+
+\subsection{Skolem Diagonalization (\lean{Part6\_FinalTheorem})}
+To upgrade the per-family asymptotic sieve theorem $\forall \mathcal{F},\; \forall^\infty X,\; \mathrm{Good}(\mathcal{F}, X)$ to a statement uniform over all valid $(d, r)$, we argue by contradiction: assuming infinitely many $X$ admit a failing valid pair $(d_X, r_X)$, classical choice defines a single diagonal \lean{AbsCountFamily} that satisfies the uniform Type~I/II hypotheses yet fails infinitely often---a contradiction. Combining the Chebyshev lower bound $(1-10^{-5})M$ with the three-band upper bound $(1-5\times 10^{-5})M$ on primes $p \le X^{1.32301}$ forces strictly positive mass on primes $p > X^{1.32301}$, yielding $n^{1323} < p^{1000}$.
+
+\section{Verification Engineering and Attribution}
+
+\paragraph{Clean-Room Verification and Queue Selection.}
+The assembled file (\texttt{895.8~KiB}, well below the 2~MiB platform ceiling) passed local \texttt{lake build} and \texttt{CheckLemma} verification with axioms strictly limited to \texttt{[propext, Classical.choice, Quot.sound]}. Because \lean{LpfBaseline} is a multi-module library containing the \lean{decide +kernel} switching certificate, Fast-Track KProof replay exceeded the 30-second Fast-Track cap (0 strikes); submitting source-only via the official Standard queue (\texttt{--no-kproof}) completed clean-room compilation and kernel verification in approximately 8~minutes (\texttt{ACCEPTED}, $+1{,}114$ points, 0 strikes).
+
+\paragraph{Upstream Attribution and AI Disclosure.}
+This proof was developed through human-directed AI formalization workflows (Antigravity / Gemini) under GitHub handle \texttt{@wessell0}. It builds directly upon the Merikoski / Deshouillers--Iwaniec--Friedlander sieve, automorphic spectral large sieve, and verified recursive switching certificate (\lean{recursive\_grid\_sum\_unscaled}) in \lean{Conjectures.QuadraticPrimes.LpfBaseline}; full mathematical and formalization credit for that upstream library belongs to its authors in \texttt{CGandGameEngineLearner/goldbach-proofs}.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
